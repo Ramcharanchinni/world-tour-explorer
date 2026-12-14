@@ -20,7 +20,7 @@ import {
 import { DATA_REVIEWED, destinations, findDestination } from "./destinations.ts";
 import { LIMITS, cleanText, isPlaceName, redactSensitive, trimHistory, type ChatTurn } from "./guardrails.ts";
 import { findTrip } from "./finder.ts";
-import { assemblePlan, templateDraft } from "./plan.ts";
+import { BASE_DOCUMENTS, CHILD_DOCUMENTS, assemblePlan, templateDraft } from "./plan.ts";
 import { learnNotes, tripExtras } from "./tripExtras.ts";
 import { WORK_VISAS_CHECKED_ON, workVisaGuides } from "./workVisas.ts";
 
@@ -61,7 +61,12 @@ app.get("/api/health", (_req, res) => {
 });
 
 app.get("/api/destinations", (_req, res) => {
-  res.json({ reviewed: DATA_REVIEWED, destinations });
+  res.json({
+    reviewed: DATA_REVIEWED,
+    // The general entry picture travels with each place so the app can show it before any plan is made.
+    destinations: destinations.map((d) => ({ ...d, entry: tripExtras[d.id]?.entry })),
+    documents: { everyone: BASE_DOCUMENTS, children: CHILD_DOCUMENTS },
+  });
 });
 
 app.get("/api/work-visas", (_req, res) => {

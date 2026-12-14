@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { findTrip, type FinderResult, type FinderRoute, type LegMode } from "../api";
-import { Bullet, Button, Chip, ExternalLink, Notice, Section, colors, styles as ui } from "../ui";
+import { Banner, Bullet, Button, Chip, ExternalLink, Notice, Section, colors, styles as ui } from "../ui";
 
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const MAX_DESTINATIONS = 3;
@@ -268,11 +268,11 @@ export function Finder() {
 
   return (
     <ScrollView style={ui.screen} contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
-      <Text style={ui.h1}>Trip finder</Text>
-      <Text style={[ui.muted, { marginTop: 4, marginBottom: 12 }]}>
-        Name anywhere you want to explore. You get the best ways to reach it, airfares, attractions, places to stay and a travel
-        time chart, with the lowest fare picked out.
-      </Text>
+      <Banner
+        tone="sunset"
+        title="Go anywhere"
+        subtitle="Name any place in the world. You get the best ways to reach it, airfares, attractions, places to stay and a travel time chart, with the lowest fare picked out."
+      />
 
       <Section title="Starting from">
         <TextInput

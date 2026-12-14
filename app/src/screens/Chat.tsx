@@ -1,7 +1,7 @@
 import { useRef, useState, type ComponentRef } from "react";
 import { ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { sendChat, type ChatMessage } from "../api";
-import { Button, Chip, ExternalLink, colors, styles as ui } from "../ui";
+import { Banner, Button, Chip, ExternalLink, colors, styles as ui } from "../ui";
 
 const MAX_CHARS = 2000;
 const starters = [
@@ -46,7 +46,7 @@ export function Chat() {
         keyboardShouldPersistTaps="handled"
         onContentSizeChange={() => scroller.current?.scrollToEnd({ animated: true })}
       >
-        <Text style={ui.h1}>Ask the travel assistant</Text>
+        <Banner tone="violet" title="Ask the travel assistant" subtitle="Any question about places, routes, stays, budgets or travel documents." />
         <View style={local.banner}>
           <Text style={local.bannerText}>
             Answers come from AI and web search and can be wrong or out of date. Confirm prices, visas and safety with official

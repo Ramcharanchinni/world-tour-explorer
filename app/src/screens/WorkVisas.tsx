@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
 import { fetchWorkVisas, type WorkRoute, type WorkVisaGuide } from "../api";
-import { Bullet, Button, Chip, ExternalLink, Notice, Section, colors, styles as ui } from "../ui";
+import { Banner, Bullet, Button, Chip, ExternalLink, Notice, Section, colors, styles as ui } from "../ui";
 
 const offerLabel: Record<WorkRoute["jobOffer"], { text: string; bg: string; fg: string }> = {
   required: { text: "Job offer needed first", bg: colors.warnSoft, fg: colors.warn },
@@ -54,10 +54,12 @@ export function WorkVisas() {
 
   return (
     <ScrollView style={ui.screen} contentContainerStyle={ui.content}>
-      <Text style={ui.h1}>Work visas for job seekers</Text>
-      <Text style={[ui.muted, { marginTop: 4, marginBottom: 12 }]}>
-        How to get permission to work in another country, taken from each government's own pages.
-      </Text>
+      <Banner
+        tone="ocean"
+        stops={["#0C7C6E", "#0B63CE"]}
+        title="Work visas for job seekers"
+        subtitle="How to get permission to work in another country, taken from each government's own pages."
+      />
 
       <View style={local.chips}>
         {guides.map((g) => (

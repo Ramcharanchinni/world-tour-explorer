@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, TextInput, View } from "react-native";
 import { CHILD_AGE_BANDS, createPlan, type ChildAgeBand, type Destination, type TripPlan } from "../api";
-import { Button, Chip, Notice, Section, colors, styles as ui } from "../ui";
+import { Banner, Button, Chip, Notice, Section, colors, styles as ui } from "../ui";
 
 const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 
@@ -68,11 +68,11 @@ export function Planner({
 
   return (
     <ScrollView style={ui.screen} contentContainerStyle={ui.content} keyboardShouldPersistTaps="handled">
-      <Text style={ui.h1}>Plan a trip</Text>
-      <Text style={[ui.muted, { marginTop: 4, marginBottom: 12 }]}>
-        Get a step-by-step draft: background on the place, entry documents, route, local transport, attractions, a timed schedule, stays and budget, with
-        options for children. You review and verify it before deciding anything.
-      </Text>
+      <Banner
+        tone="forest"
+        title="Plan a trip"
+        subtitle="Get a step-by-step draft: background on the place, documents to fly, route, local transport, attractions, a timed schedule, stays and budget, with options for children. You review and verify it before deciding anything."
+      />
 
       <Section title="Where to?">
         <View style={local.wrap}>

@@ -1,6 +1,6 @@
 import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 import { allChecked, type SavedTrip } from "../trips";
-import { Bullet, Button, ExternalLink, Notice, Section, colors, styles as ui, useWikiSummary } from "../ui";
+import { Banner, Bullet, Button, ExternalLink, Notice, Section, colors, styles as ui, useWikiSummary } from "../ui";
 
 function StatusBadge({ trip }: { trip: SavedTrip }) {
   const decided = trip.status === "decided";
@@ -16,10 +16,11 @@ function StatusBadge({ trip }: { trip: SavedTrip }) {
 export function TripList({ trips, onOpen, onStartPlanning }: { trips: SavedTrip[]; onOpen: (id: string) => void; onStartPlanning: () => void }) {
   return (
     <ScrollView style={ui.screen} contentContainerStyle={ui.content}>
-      <Text style={ui.h1}>My trips</Text>
-      <Text style={[ui.muted, { marginTop: 4, marginBottom: 12 }]}>
-        Plans stay as drafts until you have completed every check yourself. They are saved on this device only.
-      </Text>
+      <Banner
+        tone="berry"
+        title="My trips"
+        subtitle="Plans stay as drafts until you have completed every check yourself. They are saved on this device only."
+      />
       {trips.length === 0 ? (
         <Section title="No trips yet">
           <Text style={[ui.body, { flex: 0, marginBottom: 12 }]}>Draft a plan and it will appear here for you to review.</Text>
@@ -88,7 +89,7 @@ export function TripView({
       </Section>
 
       {plan.learn ? (
-        <Section title="Learn about the place">
+        <Section title="Learn about the place" tone="violet">
           <Text style={[ui.body, { flex: 0, marginBottom: 8 }]}>{plan.learn.background}</Text>
           {plan.learn.facts.length > 0 ? <Text style={local.legTitle}>Worth knowing before you go</Text> : null}
           {plan.learn.facts.map((item) => (
@@ -113,7 +114,7 @@ export function TripView({
       ) : null}
 
       {plan.entry ? (
-        <Section title="Immigration and documents to carry">
+        <Section title="Immigration and documents to carry" tone="sunset">
           <Text style={[ui.body, { flex: 0, marginBottom: 8 }]}>{plan.entry.summary}</Text>
           <Text style={local.legTitle}>Carry for every traveller</Text>
           {plan.entry.documents.map((item) => (
@@ -141,7 +142,7 @@ export function TripView({
         </Section>
       ) : null}
 
-      <Section title="How to get there, step by step">
+      <Section title="How to get there, step by step" tone="ocean">
         {plan.route.map((leg, index) => (
           <View key={`${index}-${leg.step}`} style={local.leg}>
             <Text style={local.legTitle}>
@@ -168,7 +169,7 @@ export function TripView({
       ) : null}
 
       {plan.transport && plan.transport.length > 0 ? (
-        <Section title="Getting around: transport options">
+        <Section title="Getting around: transport options" tone="ocean">
           {plan.transport.map((option) => (
             <View key={option.mode} style={local.leg}>
               <Text style={local.legTitle}>{option.mode}</Text>
@@ -182,7 +183,7 @@ export function TripView({
       ) : null}
 
       {plan.attractions && plan.attractions.length > 0 ? (
-        <Section title="Local attractions">
+        <Section title="Local attractions" tone="forest">
           {plan.attractions.map((place) => (
             <View key={place.name} style={local.leg}>
               <Text style={local.legTitle}>{place.name}</Text>
@@ -197,7 +198,7 @@ export function TripView({
       ) : null}
 
       {plan.kids && (plan.kids.activities.length > 0 || plan.kids.tips.length > 0) ? (
-        <Section title="Travelling with children">
+        <Section title="Travelling with children" tone="berry">
           {plan.kids.suitability ? <Text style={[ui.body, { flex: 0, marginBottom: 8 }]}>{plan.kids.suitability}</Text> : null}
           {plan.kids.activities.length > 0 ? <Text style={local.legTitle}>Good options for children</Text> : null}
           {plan.kids.activities.map((item) => (
@@ -210,7 +211,7 @@ export function TripView({
         </Section>
       ) : null}
 
-      <Section title="Day-by-day schedule">
+      <Section title="Day-by-day schedule" tone="amber">
         {plan.itinerary.map((day) => (
           <View key={day.day} style={local.leg}>
             <Text style={local.legTitle}>
@@ -230,7 +231,7 @@ export function TripView({
         ))}
       </Section>
 
-      <Section title="Where to stay">
+      <Section title="Where to stay" tone="violet">
         {plan.stay.map((stay) => (
           <View key={`${stay.area}-${stay.type}`} style={local.leg}>
             <Text style={local.legTitle}>
@@ -242,7 +243,7 @@ export function TripView({
         ))}
       </Section>
 
-      <Section title="Budget estimate (USD)">
+      <Section title="Budget estimate (USD)" tone="forest">
         {plan.budget.map((line) => (
           <View key={line.item} style={local.budgetRow}>
             <Text style={ui.body}>{line.item}</Text>

@@ -22,6 +22,13 @@ export interface Destination {
   dailyBudgetUSD: [number, number];
   cautions: string[];
   officialSite?: { label: string; url: string };
+  /** How entry to the country generally works. Not checked against any passport. */
+  entry?: string;
+}
+
+export interface TravelDocuments {
+  everyone: string[];
+  children: string[];
 }
 
 export const CHILD_AGE_BANDS = ["under 2", "2-5", "6-11", "12-17"] as const;
@@ -182,7 +189,7 @@ export function findTrip(input: { origin: string; destination: string; travelers
 }
 
 export function fetchDestinations() {
-  return request<{ reviewed: string; destinations: Destination[] }>("/api/destinations");
+  return request<{ reviewed: string; destinations: Destination[]; documents?: TravelDocuments }>("/api/destinations");
 }
 
 export function createPlan(destinationId: string, input: PlanRequest) {

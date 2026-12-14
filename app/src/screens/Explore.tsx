@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ActivityIndicator, FlatList, Image, Pressable, StyleSheet, Text, TextInput, View, useWindowDimensions } from "react-native";
-import type { Category, Destination } from "../api";
-import { Button, Chip, Notice, categoryLabel, colors, placeholderTint, styles as ui, usd, useWikiPhoto } from "../ui";
+import type { Category, Destination, TravelDocuments } from "../api";
+import { Banner, Bullet, Button, Chip, Notice, Section, Tag, categoryLabel, colors, placeholderTint, styles as ui, usd, useWikiPhoto } from "../ui";
 
 type Filter = "all" | Category;
 const filters: { key: Filter; label: string }[] = [
@@ -38,10 +38,13 @@ function Card({ destination, onOpen }: { destination: Destination; onOpen: () =>
       <DestinationPhoto destination={destination} height={160} />
       <View style={local.cardBody}>
         <Text style={local.cardTitle}>{destination.name}</Text>
-        <Text style={ui.muted}>
-          {destination.country} · {destination.categories.map((c) => categoryLabel[c]).join(", ")}
-        </Text>
-        <Text style={[ui.body, { flex: 0, marginTop: 6 }]} numberOfLines={3}>
+        <Text style={ui.muted}>{destination.country}</Text>
+        <View style={local.tags}>
+          {destination.categories.map((c) => (
+            <Tag key={c} label={categoryLabel[c]} color={placeholderTint(c)} />
+          ))}
+        </View>
+        <Text style={[ui.body, { flex: 0, marginTop: 8 }]} numberOfLines={3}>
           {destination.summary}
         </Text>
         <Text style={local.price}>Stays from about {usd(destination.stay.budgetPerNightUSD)} a night</Text>
@@ -56,8 +59,12 @@ export function Explore({
   error,
   onRetry,
   onOpen,
+  onFindAnywhere,
+  documents,
 }: {
   destinations: Destination[];
+  onFindAnywhere: () => void;
+  documents: TravelDocuments | null;
   loading: boolean;
   error: string | null;
   onRetry: () => void;
@@ -66,6 +73,7 @@ export function Explore({
   const [filter, setFilter] = useState<Filter>("all");
   const [query, setQuery] = useState("");
   const [cheapFirst, setCheapFirst] = useState(false);
+  const [showDocuments, setShowDocuments] = useState(false);
   const { width } = useWindowDimensions();
   const columns = width >= 900 ? 3 : width >= 600 ? 2 : 1;
 
@@ -91,10 +99,47 @@ export function Explore({
       keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <View>
-          <Text style={ui.h1}>Explore the world</Text>
-          <Text style={[ui.muted, { marginTop: 4, marginBottom: 12 }]}>
-            Beautiful places, affordable stays and how to get there.
-          </Text>
+          <Banner
+            title="Where will you go next?"
+            subtitle="Explore any destination in the world, compare the best ways and fares to reach it, and find the documents you need to fly."
+            stops={["#0B63CE", "#5B3FD1", "#B0246E", "#C8451B"]}
+          >
+            <View style={local.heroActions}>
+              <Pressable onPress={onFindAnywhere} accessibilityRole="button" style={[local.heroButton, { backgroundColor: colors.sun }]}>
+                <Text style={local.heroButtonText}>✈️  Explore any destination</Text>
+              </Pressable>
+              <Pressable
+                onPress={() => setShowDocuments((v) => !v)}
+                accessibilityRole="button"
+                accessibilityState={{ expanded: showDocuments }}
+                style={[local.heroButton, { backgroundColor: "#FFFFFF" }]}
+              >
+                <Text style={local.heroButtonText}>📄  Documents to fly</Text>
+              </Pressable>
+            </View>
+          </Banner>
+          {showDocuments ? (
+            <Section title="Documents to carry when you fly abroad" tone="sunset">
+              {documents ? (
+                <>
+                  {documents.everyone.map((item) => (
+                    <Bullet key={item}>{item}</Bullet>
+                  ))}
+                  <Text style={[local.subheading, { marginTop: 10 }]}>Travelling with children</Text>
+                  {documents.children.map((item) => (
+                    <Bullet key={item}>{item}</Bullet>
+                  ))}
+                </>
+              ) : (
+                <Text style={ui.muted}>The list is still loading.</Text>
+              )}
+              <Text style={[ui.muted, { marginTop: 10 }]}>
+                Visa rules depend on your passport. Open a place below to see how entry works there, or draft a plan with your
+                passport country for a tailored list. Always confirm on the country's official immigration site.
+              </Text>
+            </Section>
+          ) : null}
+          <Text style={local.heading}>Beautiful places to start with</Text>
           <TextInput
             style={ui.input}
             placeholder="Search a place or country"
@@ -131,6 +176,12 @@ export function Explore({
 }
 
 const local = StyleSheet.create({
+  heroActions: { flexDirection: "row", flexWrap: "wrap", gap: 10, marginTop: 14 },
+  heroButton: { borderRadius: 999, paddingVertical: 11, paddingHorizontal: 18 },
+  heroButtonText: { color: colors.ink, fontSize: 15, fontWeight: "700" },
+  heading: { fontSize: 19, fontWeight: "800", color: colors.ink, marginBottom: 10 },
+  subheading: { fontSize: 15, fontWeight: "700", color: colors.ink, marginBottom: 2 },
+  tags: { flexDirection: "row", flexWrap: "wrap" },
   filters: { flexDirection: "row", flexWrap: "wrap", marginTop: 12, marginBottom: 4 },
   card: {
     backgroundColor: colors.card,
@@ -142,7 +193,7 @@ const local = StyleSheet.create({
   },
   cardBody: { padding: 14 },
   cardTitle: { fontSize: 18, fontWeight: "700", color: colors.ink, marginBottom: 2 },
-  price: { marginTop: 8, fontSize: 14, fontWeight: "600", color: colors.brand },
+  price: { marginTop: 8, fontSize: 14, fontWeight: "700", color: colors.accent },
   placeholder: { width: "100%", alignItems: "center", justifyContent: "center", padding: 16 },
   placeholderText: { color: "#FFFFFF", fontSize: 18, fontWeight: "700", textAlign: "center" },
 });

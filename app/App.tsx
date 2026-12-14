@@ -2,7 +2,7 @@ import { StatusBar } from "expo-status-bar";
 import { useCallback, useEffect, useState } from "react";
 import { Platform, Pressable, StyleSheet, Text, View } from "react-native";
 import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { fetchDestinations, type Destination, type TripPlan } from "./src/api";
+import { fetchDestinations, type Destination, type TravelDocuments, type TripPlan } from "./src/api";
 import { Chat } from "./src/screens/Chat";
 import { Detail } from "./src/screens/Detail";
 import { Explore } from "./src/screens/Explore";
@@ -14,13 +14,13 @@ import { decide, loadTrips, newTrip, saveTrips, toggleCheck, type SavedTrip } fr
 import { colors } from "./src/ui";
 
 type Tab = "explore" | "finder" | "plan" | "chat" | "trips" | "work-visas";
-const tabs: { key: Tab; label: string }[] = [
-  { key: "explore", label: "Explore" },
-  { key: "finder", label: "Finder" },
-  { key: "plan", label: "Plan" },
-  { key: "chat", label: "Ask" },
-  { key: "trips", label: "My trips" },
-  { key: "work-visas", label: "Work visas" },
+const tabs: { key: Tab; label: string; icon: string; color: string }[] = [
+  { key: "explore", label: "Explore", icon: "🌍", color: "#0B63CE" },
+  { key: "finder", label: "Finder", icon: "✈️", color: "#C8451B" },
+  { key: "plan", label: "Plan", icon: "🗺️", color: "#12754A" },
+  { key: "chat", label: "Ask", icon: "💬", color: "#5B3FD1" },
+  { key: "trips", label: "My trips", icon: "🧳", color: "#B0246E" },
+  { key: "work-visas", label: "Work visas", icon: "💼", color: "#0C7C6E" },
 ];
 
 // On the web each page has its own address (for example /#/work-visas) so it can be linked and bookmarked.
@@ -47,6 +47,7 @@ export default function App() {
   }, [tab]);
   const [destinations, setDestinations] = useState<Destination[]>([]);
   const [reviewed, setReviewed] = useState("");
+  const [documents, setDocuments] = useState<TravelDocuments | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [openDestinationId, setOpenDestinationId] = useState<string | null>(null);
@@ -61,6 +62,7 @@ export default function App() {
       .then((data) => {
         setDestinations(data.destinations);
         setReviewed(data.reviewed);
+        setDocuments(data.documents ?? null);
       })
       .catch((e) => setError(e instanceof Error ? e.message : "Could not load places."))
       .finally(() => setLoading(false));
@@ -101,6 +103,7 @@ export default function App() {
               <Detail
                 destination={openDestination}
                 reviewed={reviewed}
+                documents={documents}
                 onBack={() => setOpenDestinationId(null)}
                 onPlan={() => {
                   setPlanDestinationId(openDestination.id);
@@ -114,6 +117,8 @@ export default function App() {
                 error={error}
                 onRetry={load}
                 onOpen={(d) => setOpenDestinationId(d.id)}
+                onFindAnywhere={() => setTab("finder")}
+                documents={documents}
               />
             )}
           </View>
@@ -156,8 +161,9 @@ export default function App() {
               accessibilityState={{ selected: tab === t.key }}
               style={local.tab}
             >
-              <Text style={[local.tabText, tab === t.key && local.tabTextActive]}>{t.label}</Text>
-              <View style={[local.tabMark, tab === t.key && { backgroundColor: colors.brand }]} />
+              <Text style={[local.tabIcon, tab !== t.key && { opacity: 0.55 }]}>{t.icon}</Text>
+              <Text style={[local.tabText, tab === t.key && { color: t.color }]}>{t.label}</Text>
+              <View style={[local.tabMark, tab === t.key && { backgroundColor: t.color }]} />
             </Pressable>
           ))}
         </View>
@@ -172,8 +178,8 @@ const local = StyleSheet.create({
   pane: { flex: 1 },
   hidden: { display: "none" },
   tabBar: { flexDirection: "row", borderTopWidth: 1, borderTopColor: colors.line, backgroundColor: colors.card },
-  tab: { flex: 1, alignItems: "center", paddingTop: 12, paddingBottom: 8 },
+  tab: { flex: 1, alignItems: "center", paddingTop: 8, paddingBottom: 6 },
+  tabIcon: { fontSize: 18, marginBottom: 2 },
   tabText: { fontSize: 12, textAlign: "center", color: colors.muted, fontWeight: "600" },
-  tabTextActive: { color: colors.brand },
-  tabMark: { marginTop: 6, height: 3, width: 28, borderRadius: 2, backgroundColor: "transparent" },
+  tabMark: { marginTop: 4, height: 3, width: 28, borderRadius: 2, backgroundColor: "transparent" },
 });

@@ -1,20 +1,69 @@
 import { useEffect, useState } from "react";
-import { Linking, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Linking, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import type { Category } from "./api";
 
 export const colors = {
-  bg: "#F4F6F5",
+  bg: "#F1F6FF",
   card: "#FFFFFF",
-  ink: "#12211F",
-  muted: "#5C6B68",
-  line: "#DDE4E2",
-  brand: "#0E6B5C",
-  brandSoft: "#E1F1ED",
+  ink: "#10223D",
+  muted: "#52627A",
+  line: "#D5E1F3",
+  brand: "#0B63CE",
+  brandSoft: "#E2EDFF",
+  accent: "#C8451B",
+  accentSoft: "#FFE9DF",
+  sun: "#FFC83D",
   warn: "#8A5A00",
-  warnSoft: "#FFF4D9",
+  warnSoft: "#FFF1CC",
   danger: "#A12B2B",
   dangerSoft: "#FBE6E6",
 };
+
+/**
+ * Colour themes for banners and section accents. Each pair is dark enough for
+ * white text; the first colour is also the solid fallback on phones, where
+ * gradients are not drawn.
+ */
+export const tones = {
+  ocean: ["#0B63CE", "#0E86B8"],
+  sunset: ["#A62B4A", "#C8451B"],
+  forest: ["#12754A", "#0C7C6E"],
+  violet: ["#5B3FD1", "#8A3FC4"],
+  berry: ["#B0246E", "#7A3FC4"],
+  amber: ["#9A5B00", "#B4580F"],
+} as const;
+export type Tone = keyof typeof tones;
+
+function gradient(stops: readonly string[]): ViewStyle {
+  if (Platform.OS !== "web") return { backgroundColor: stops[0] };
+  // react-native-web passes this straight through to CSS.
+  return { backgroundColor: stops[0], backgroundImage: `linear-gradient(120deg, ${stops.join(", ")})` } as ViewStyle;
+}
+
+/** The coloured heading block at the top of each page. */
+export function Banner({
+  title,
+  subtitle,
+  tone = "ocean",
+  stops,
+  children,
+}: {
+  title: string;
+  subtitle?: string;
+  tone?: Tone;
+  stops?: readonly string[];
+  children?: React.ReactNode;
+}) {
+  return (
+    <View style={[styles.banner, gradient(stops ?? tones[tone])]}>
+      <Text style={styles.bannerTitle} accessibilityRole="header">
+        {title}
+      </Text>
+      {subtitle ? <Text style={styles.bannerSubtitle}>{subtitle}</Text> : null}
+      {children}
+    </View>
+  );
+}
 
 export const categoryLabel: Record<Category, string> = {
   nature: "Nature",
@@ -23,10 +72,19 @@ export const categoryLabel: Record<Category, string> = {
 };
 
 const categoryTint: Record<Category, string> = {
-  nature: "#2E7D4F",
-  waterfall: "#1F6FA8",
-  historic: "#9A5B1E",
+  nature: "#1B7F47",
+  waterfall: "#0B6FAE",
+  historic: "#A8500F",
 };
+
+/** A small coloured label, for example a category on a card. */
+export function Tag({ label, color }: { label: string; color: string }) {
+  return (
+    <View style={[styles.tag, { backgroundColor: color }]}>
+      <Text style={styles.tagText}>{label}</Text>
+    </View>
+  );
+}
 
 export function placeholderTint(category: Category): string {
   return categoryTint[category];
@@ -79,10 +137,11 @@ export function Button({
   );
 }
 
-export function Section({ title, children }: { title: string; children: React.ReactNode }) {
+export function Section({ title, tone, children }: { title: string; tone?: Tone; children: React.ReactNode }) {
+  const color = tone ? tones[tone][0] : null;
   return (
-    <View style={styles.section}>
-      <Text style={styles.sectionTitle}>{title}</Text>
+    <View style={[styles.section, color ? { borderLeftWidth: 5, borderLeftColor: color } : null]}>
+      <Text style={[styles.sectionTitle, color ? { color } : null]}>{title}</Text>
       {children}
     </View>
   );
@@ -210,6 +269,11 @@ export const styles = StyleSheet.create({
   notice: { borderRadius: 12, padding: 12, marginBottom: 12 },
   noticeText: { fontSize: 14, lineHeight: 20 },
   link: { color: colors.brand, fontSize: 15, fontWeight: "600", paddingVertical: 4 },
+  banner: { borderRadius: 18, padding: 18, marginBottom: 14 },
+  bannerTitle: { fontSize: 24, fontWeight: "800", color: "#FFFFFF" },
+  bannerSubtitle: { fontSize: 15, lineHeight: 21, color: "#FFFFFF", marginTop: 6 },
+  tag: { borderRadius: 999, paddingHorizontal: 10, paddingVertical: 3, marginRight: 6, marginTop: 6 },
+  tagText: { color: "#FFFFFF", fontSize: 12, fontWeight: "700" },
   h1: { fontSize: 24, fontWeight: "800", color: colors.ink },
   screen: { flex: 1, backgroundColor: colors.bg },
   content: { padding: 16, width: "100%", maxWidth: 960, alignSelf: "center" },
