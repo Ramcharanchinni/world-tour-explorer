@@ -42,7 +42,7 @@ import { workVisaGuides } from "./workVisas.ts";
 import { itJobCountries } from "./itJobs.ts";
 
 test("every work-visa guide cites official sources and lists its gaps", () => {
-  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland"]);
+  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland", "poland"]);
   for (const guide of workVisaGuides) {
     assert.ok(guide.routes.length > 0 && guide.sources.length > 0 && guide.warnings.length > 0 && guide.notConfirmed.length > 0);
     for (const url of [...guide.routes.map((r) => r.sourceUrl), ...guide.sources.map((s) => s.url)]) {
