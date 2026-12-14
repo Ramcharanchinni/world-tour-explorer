@@ -1,4 +1,4 @@
-// Five countries picked for people looking for IT jobs abroad, with how to apply
+// Countries picked for people looking for IT jobs abroad, with how to apply
 // online and the fastest published service for each.
 //
 // The choice of countries is ours, not an official ranking; they are listed
@@ -14,8 +14,8 @@ export interface ItJobCountry {
   id: string;
   country: string;
   authority: string;
-  /** True for the five picked for IT jobs; the rest appear only under Apply online and Quick visas. */
-  topFive: boolean;
+  /** True for the countries picked for IT jobs; the rest appear only under Apply online and Quick visas. */
+  itPick: boolean;
   whyHere: string;
   mainRoute: { name: string; jobOffer: WorkRoute["jobOffer"]; points: string[]; cost?: string; sourceUrl: string };
   /** A way in without a job offer, when the country has one. */
@@ -37,7 +37,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "australia",
     country: "Australia",
     authority: "Department of Home Affairs",
-    topFive: true,
+    itPick: true,
     whyHere:
       "The Skills in Demand visa has a Specialist Skills stream for higher-paid professionals in almost any occupation, and there is a points-tested permanent visa that needs no employer.",
     mainRoute: {
@@ -94,7 +94,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "canada",
     country: "Canada",
     authority: "Immigration, Refugees and Citizenship Canada (IRCC) and Employment and Social Development Canada (ESDC)",
-    topFive: true,
+    itPick: true,
     whyHere:
       "The Global Talent Stream names IT occupations directly, including software engineers, developers, data scientists and cybersecurity specialists, and comes with two-week work permit processing.",
     mainRoute: {
@@ -154,7 +154,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "germany",
     country: "Germany",
     authority: "Federal Employment Agency and the Federal Government's Make it in Germany portal",
-    topFive: true,
+    itPick: true,
     whyHere:
       "Germany has a route for experienced IT specialists who have no university degree, and the Opportunity Card lets you come to look for a job without an offer.",
     mainRoute: {
@@ -212,10 +212,78 @@ export const itJobCountries: ItJobCountry[] = [
     ],
   },
   {
+    id: "uae",
+    country: "UAE (Dubai and Abu Dhabi)",
+    authority: "the Ministry of Human Resources and Emiratisation (MOHRE), GDRFA Dubai for Dubai, and ICP for Abu Dhabi and the other emirates",
+    itPick: true,
+    whyHere:
+      "The UAE has a visit visa for job seekers, five- and ten-year residence visas that need no sponsor, and the shortest published processing times in this list. Visas for Dubai go through GDRFA Dubai; those for Abu Dhabi go through ICP.",
+    mainRoute: {
+      name: "Work permit and employer-sponsored residence visa",
+      jobOffer: "required",
+      points: [
+        "The employer applies for the work permit from MOHRE; it and the residence visa are valid for two years and renewable.",
+        "You need a signed MOHRE job offer, and a bachelor's degree for the higher skill levels.",
+        "You enter on a work entry permit valid for two months, then complete a medical fitness test and the Emirates ID application before the residence visa is issued.",
+        "The employer is responsible for recruitment expenses. In free zones the free zone authority is the sponsor.",
+        "Golden visa (10 years) for skilled professionals: a bachelor's degree, a valid work permit and contract, and a salary of at least AED 30,000 a month. Abu Dhabi's Residents Office lists information technology among the eligible fields.",
+      ],
+      cost: "Paid by the employer: AED 50 application plus AED 250, 1,200 or 3,450 depending on the company's category",
+      sourceUrl: "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae",
+    },
+    noOfferRoute: {
+      name: "Jobseeker visit visa and Green visa",
+      points: [
+        "Jobseeker visit visa: no host or sponsor needed, for 60, 90 or 120 days.",
+        "It is for people at MOHRE skill levels 1 to 3, or graduates of a top-500 university in the last two years, with at least a bachelor's degree and a financial guarantee.",
+        "In Dubai it costs AED 200, 300 or 400 plus 5% VAT, with a security deposit of AED 1,000.",
+        "Green visa for skilled employees: five years with no sponsor, but you need a valid employment contract, a bachelor's degree and a salary of at least AED 15,000 a month.",
+        "You cannot work on a visit or tourist visa; switch to a work permit first.",
+      ],
+      sourceUrl: "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa/jobseeker-visit-visa",
+    },
+    online: {
+      points: [
+        "Work permit: the employer applies on the MOHRE website or app.",
+        "Dubai: jobseeker, Green and Golden visas are applied for on the GDRFA Dubai website or app, or the Dubai Now app.",
+        "Abu Dhabi and the other emirates: the ICP smart services portal or the UAEICP app. Abu Dhabi's Residents Office handles Golden visa nominations.",
+        "A residence visa cannot be completed from outside the UAE; you must first enter on an entry permit.",
+      ],
+      portalLabel: "UAE Government: where to apply for entry permits and visas",
+      portalUrl: "https://u.ae/en/information-and-services/visa-and-emirates-id/Apply-and-track-visa/where-to-apply-for-entry-permits-or-visas",
+    },
+    quick: {
+      name: "Standard services are already fast",
+      time: "Work permit in 2 working days; Dubai visas in 48 hours",
+      points: [
+        "MOHRE states 2 working days for a new work permit for a worker from overseas.",
+        "GDRFA Dubai states 48 hours for the jobseeker visit visa, the Green visa and the Golden visa.",
+        "ICP states 2 days for the Golden visa for digital technology talents, which needs a recommendation from the UAE Council for Artificial Intelligence and Digital Transactions.",
+        "The Work Bundle platform cut the whole hiring process from 30 working days to 5; it is live for Dubai, with other emirates to follow.",
+      ],
+      sourceUrl: "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022",
+    },
+    notConfirmed: [
+      "Fees for the jobseeker, Green and Golden visas through ICP, which serves Abu Dhabi.",
+      "Abu Dhabi's Residents Office says nomination for its Green visa for skilled employees is currently unavailable.",
+      "Details of free zones such as Dubai Internet City, DIFC, ADGM or Hub71: not described on the pages read.",
+      "Whether the jobseeker visa allows one entry or several: the federal and Dubai pages differ.",
+    ],
+    sources: [
+      { label: "UAE Government – Residence visa for working in the UAE", url: "https://u.ae/en/information-and-services/visa-and-emirates-id/residence-visas/residence-visa-for-working-in-the-uae" },
+      { label: "MOHRE – Work permit for a worker from overseas", url: "https://www.mohre.gov.ae/en/services/recruiting-a-worker-from-overseas-2022" },
+      { label: "UAE Government – Jobseeker visit visa", url: "https://u.ae/en/information-and-services/visa-and-emirates-id/Types-of-visas/Visit-visa/jobseeker-visit-visa" },
+      { label: "ICP – Green residency", url: "https://icp.gov.ae/en/services/uae-green-residency/" },
+      { label: "ICP – Golden residency", url: "https://icp.gov.ae/en/services/uae-golden-residency/" },
+      { label: "Abu Dhabi Residents Office – Golden visa for specialists", url: "https://www.adro.gov.ae/Visas/Types-of-Visas/Abu-Dhabi-Golden-Visa/Specialists" },
+      { label: "GDRFA Dubai", url: "https://gdrfad.gov.ae/en" },
+    ],
+  },
+  {
     id: "united-kingdom",
     country: "United Kingdom",
     authority: "UK Visas and Immigration (GOV.UK)",
-    topFive: true,
+    itPick: true,
     whyHere:
       "The Global Talent visa has a digital technology route that needs no job offer, and Skilled Worker decisions from abroad usually take three weeks.",
     mainRoute: {
@@ -276,7 +344,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "united-states",
     country: "United States",
     authority: "U.S. Citizenship and Immigration Services (USCIS)",
-    topFive: true,
+    itPick: true,
     whyHere:
       "The H-1B is the main visa for degree-level technology jobs. It depends entirely on an employer and an annual selection, so it is the hardest of the five to plan around.",
     mainRoute: {
@@ -328,7 +396,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "new-zealand",
     country: "New Zealand",
     authority: "Immigration New Zealand",
-    topFive: false,
+    itPick: false,
     whyHere: "Work and skilled-residence visas all start with a job from an accredited employer. See the country guide for the full picture.",
     mainRoute: {
       name: "Accredited Employer Work Visa (AEWV)",
@@ -373,7 +441,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "finland",
     country: "Finland",
     authority: "Finnish Immigration Service (Migri)",
-    topFive: false,
+    itPick: false,
     whyHere: "Non-EU citizens need a job in Finland first, and specialists get one of the fastest decisions in this list. See the country guide for the full picture.",
     mainRoute: {
       name: "Residence permit for an employed person",
@@ -417,7 +485,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "poland",
     country: "Poland",
     authority: "the Office for Foreigners (UdSC)",
-    topFive: false,
+    itPick: false,
     whyHere: "The employer gets a work permit first and you then apply for a national visa. See the country guide for the full picture.",
     mainRoute: {
       name: "Work permit, then national (type D) visa",

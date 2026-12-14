@@ -42,7 +42,7 @@ import { workVisaGuides } from "./workVisas.ts";
 import { itJobCountries } from "./itJobs.ts";
 
 test("every work-visa guide cites official sources and lists its gaps", () => {
-  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland", "poland"]);
+  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland", "poland", "germany", "australia", "uae"]);
   for (const guide of workVisaGuides) {
     assert.ok(guide.routes.length > 0 && guide.sources.length > 0 && guide.warnings.length > 0 && guide.notConfirmed.length > 0);
     for (const url of [...guide.routes.map((r) => r.sourceUrl), ...guide.sources.map((s) => s.url)]) {
@@ -51,9 +51,9 @@ test("every work-visa guide cites official sources and lists its gaps", () => {
   }
 });
 
-test("the five IT job countries each give an online portal, sources and gaps", () => {
-  const top = itJobCountries.filter((c) => c.topFive).map((c) => c.country);
-  assert.equal(top.length, 5);
+test("the IT job countries each give an online portal, sources and gaps", () => {
+  const top = itJobCountries.filter((c) => c.itPick).map((c) => c.country);
+  assert.equal(top.length, 6);
   assert.deepEqual(top, [...top].sort());
   // Every country with a guide also appears under Apply online and Quick visas.
   for (const guide of workVisaGuides) assert.ok(itJobCountries.some((c) => c.id === guide.id), `missing ${guide.id}`);

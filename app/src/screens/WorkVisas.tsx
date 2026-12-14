@@ -87,7 +87,7 @@ function CheckPanel({ notConfirmed, sources, authority }: { notConfirmed: string
 
 type ItPart = "main" | "no-offer" | "online" | "quick" | "check";
 
-/** One of the top five, shown a tab at a time. */
+/** One of the IT picks, shown a tab at a time. */
 function ItCountry({ place }: { place: ItJobCountry }) {
   const [part, setPart] = useState<ItPart>("main");
   const parts: { key: ItPart; label: string }[] = [
@@ -174,14 +174,14 @@ function Guide({ guide }: { guide: WorkVisaGuide }) {
 
 type Page = "it" | "online" | "quick" | "guides";
 const pages: { key: Page; label: string }[] = [
-  { key: "it", label: "Top 5 IT jobs" },
+  { key: "it", label: "IT jobs" },
   { key: "online", label: "Apply online" },
   { key: "quick", label: "Quick visas" },
   { key: "guides", label: "Guides" },
 ];
 
 const intro: Record<Page, string> = {
-  it: "Our pick of five countries with visa routes aimed at technology workers. It is not an official ranking; they are listed alphabetically.",
+  it: "Our pick of places with visa routes aimed at technology workers. It is not an official ranking; they are listed alphabetically.",
   online: "Where the application and documents are submitted online, with the official portal. Use only government sites; look-alike agent sites charge extra.",
   quick: "The fastest service each government publishes. Times are targets or typical figures, not guarantees, and most depend on your employer.",
   guides: "The full picture for one country: whether you can go to look for a job, every route, the steps and the scams to avoid.",
@@ -214,8 +214,8 @@ export function WorkVisas() {
 
   useEffect(load, []);
 
-  const topFive = places.filter((p) => p.topFive !== false);
-  const options: { id: string; country: string }[] = page === "it" ? topFive : page === "guides" ? guides : places;
+  const itPick = places.filter((p) => p.itPick !== false);
+  const options: { id: string; country: string }[] = page === "it" ? itPick : page === "guides" ? guides : places;
   const selectedId = options.some((o) => o.id === countryId) ? countryId : (options[0]?.id ?? null);
   const place = places.find((p) => p.id === selectedId) ?? null;
   const guide = guides.find((g) => g.id === selectedId) ?? null;
@@ -227,7 +227,7 @@ export function WorkVisas() {
         tone="ocean"
         stops={["#0C7C6E", "#0B63CE"]}
         title="Work visas for job seekers"
-        subtitle="The top five countries for IT jobs, where you can apply online, the quickest visas, and full country guides. Taken from each government's own pages."
+        subtitle="Top places for IT jobs, where you can apply online, the quickest visas, and full country guides. Taken from each government's own pages."
       />
 
       <Tabs tabs={pages} selected={page} onSelect={setPage} />
