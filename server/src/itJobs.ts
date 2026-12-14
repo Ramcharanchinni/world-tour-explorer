@@ -930,4 +930,115 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "Ministry of Foreign Affairs – Fraudulent job offers in Denmark", url: "https://um.dk/indien/en/travel-and-residence/practical-information/fraudulent-job-offers-in-denmark" },
     ],
   },
+  {
+    id: "austria",
+    country: "Austria",
+    authority: "Austrian residence authorities and the Public Employment Service (AMS)",
+    itPick: true,
+    whyHere:
+      "Data-processing engineers, which covers software developers, programmers and data scientists, are on Austria's 2026 nationwide shortage list, and the EU Blue Card accepts IT professionals on three years of experience instead of a degree.",
+    mainRoute: {
+      name: "Red-White-Red Card for Skilled Workers in Shortage Occupations",
+      jobOffer: "required",
+      points: [
+        "A binding job offer in a shortage occupation and at least 55 of 90 points.",
+        "Pay at least at the level of the collective agreement.",
+        "Valid for 24 months.",
+      ],
+      cost: "€218 application fee",
+      sourceUrl: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/skilled-workers-in-shortage-occupations/",
+    },
+    noOfferRoute: {
+      name: "Job Seeker Visa for Very Highly Qualified Workers",
+      points: [
+        "6 months to look for work with at least 70 of 100 points; the visa costs €195.",
+        "You may not work on it; you apply for a Red-White-Red Card once you find a job.",
+      ],
+      sourceUrl: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/very-highly-qualified-workers/",
+    },
+    online: {
+      points: [
+        "Only the preparation is online: an official points calculator, the forms, and the ABA immigration guide.",
+        "The application itself is made in person at the Austrian embassy or consulate, or by the employer at the residence authority in Austria.",
+        "ABA Work in Austria, the national investment agency, offers free help with the process.",
+      ],
+      portalLabel: "migration.gv.at – Points calculator",
+      portalUrl: "https://www.migration.gv.at/en/service-and-links/points-calculator/",
+    },
+    quick: {
+      name: "Red-White-Red Card process",
+      time: "The entire application process takes approximately eight weeks",
+      points: [
+        "This is the official site's estimate and depends on a complete application and on the authorities' workload; it is not a guaranteed deadline.",
+        "A visa D to enter takes about two weeks, according to ABA.",
+        "No separate fast-track service was found.",
+      ],
+      sourceUrl: "https://www.migration.gv.at/en/faq/",
+    },
+    notConfirmed: ["A legal deadline for the decision.", "The shortage list for 2027.", "Any way to file the application online."],
+    sources: [
+      { label: "migration.gv.at – Skilled workers in shortage occupations", url: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/skilled-workers-in-shortage-occupations/" },
+      { label: "migration.gv.at – Austria-wide shortage occupations 2026", url: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/austria-wide-shortage-occupations/" },
+      { label: "migration.gv.at – EU Blue Card", url: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/eubluecard/" },
+      { label: "migration.gv.at – Frequently asked questions", url: "https://www.migration.gv.at/en/faq/" },
+      { label: "ABA Work in Austria – Red-White-Red Card", url: "https://www.workinaustria.com/en/residence-employment/red-white-red-card" },
+      { label: "ABA – Immigration guide", url: "https://immigration-guide.workinaustria.com/austrian-employer/employ/third-country-national-living-abroad/" },
+    ],
+  },
+  {
+    id: "norway",
+    country: "Norway",
+    authority: "Norwegian Directorate of Immigration (UDI)",
+    itPick: true,
+    whyHere:
+      "The skilled worker permit has no shortage list or points test: a degree, a concrete job offer and normal Norwegian pay are enough, and first-time applications are currently decided within about 1.5 months.",
+    mainRoute: {
+      name: "Residence permit for skilled workers",
+      jobOffer: "required",
+      points: [
+        "A completed degree or 3 years of vocational training, and a concrete offer from one employer.",
+        "Pay of at least NOK 624,700 a year for a master's-level job or NOK 545,400 for a bachelor's-level job.",
+        "Up to 3 years at a time for degree holders.",
+      ],
+      cost: "NOK 6,300",
+      sourceUrl: "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+    },
+    noOfferRoute: {
+      name: "Job-seeker permits",
+      points: [
+        "After a degree or research in Norway: up to 1 year, with the right to work.",
+        "Skilled people with visa-free citizenship: up to 6 months with funds of NOK 155,034, and no right to work.",
+      ],
+      sourceUrl: "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
+    },
+    online: {
+      points: [
+        "Register the application online with UDI and pay the fee.",
+        "The employer can apply for you with your written power of attorney.",
+        "Not everything is online: you bring the printed cover letter and documents to an appointment at a visa application centre or the police.",
+        "After the permit is granted you meet the police, who order the residence card.",
+      ],
+      portalLabel: "UDI – Skilled workers",
+      portalUrl: "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
+    },
+    quick: {
+      name: "Early employment start",
+      time: "Start work before the decision, if the police confirm it; the decision itself takes up to 1.5 months",
+      points: [
+        "Available when you hand in a complete application to the police in Norway and have at least 3 years of higher education; it cannot be requested at an embassy.",
+        "It is tied to that employer.",
+        "The 1.5-month waiting time is for first-time skilled worker applications and was updated on 26 November 2026.",
+      ],
+      sourceUrl: "https://www.udi.no/en/word-definitions/early-employment-start/",
+    },
+    notConfirmed: ["When the current salary figures and fee took effect.", "The biometrics step."],
+    sources: [
+      { label: "UDI – Skilled workers", url: "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/" },
+      { label: "UDI – Pay and working conditions in Norway", url: "https://www.udi.no/en/word-definitions/pay-and-working-conditions-in-norway/" },
+      { label: "UDI – Fees", url: "https://www.udi.no/en/word-definitions/fees/" },
+      { label: "UDI – Waiting times for work immigration", url: "https://www.udi.no/en/word-definitions/guide-to-case-processing-times-for-application-for-work-immigration/?gt=1&hsf=3&ss=1" },
+      { label: "UDI – Early employment start", url: "https://www.udi.no/en/word-definitions/early-employment-start/" },
+      { label: "UDI – Job seekers", url: "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/" },
+    ],
+  },
 ];
