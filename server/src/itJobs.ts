@@ -740,4 +740,117 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "Migration Agency – Look for work or start a business", url: "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html" },
     ],
   },
+  {
+    id: "japan",
+    country: "Japan",
+    authority: "Immigration Services Agency of Japan",
+    itPick: true,
+    whyHere:
+      "Passing a specified IT examination can replace the degree or 10-year experience rule for the main work status, and a points system gives highly skilled staff priority processing.",
+    mainRoute: {
+      name: "Engineer / Specialist in Humanities / International Services",
+      jobOffer: "required",
+      points: [
+        "A contract with an organisation in Japan, with income at least equal to a Japanese person in the same job.",
+        "A university degree, a Japanese vocational-school diploma or more than 10 years of experience; none of these is needed if you passed a specified IT examination.",
+      ],
+      sourceUrl: "https://www.jetro.go.jp/en/invest/setting_up/section2/page4.html",
+    },
+    noOfferRoute: {
+      name: "J-Find",
+      points: [
+        "Up to 2 years to job hunt for graduates of top-100 universities, within 5 years of graduating.",
+        "You need JPY 200,000 for living expenses at the start.",
+      ],
+      sourceUrl: "https://www.jetro.go.jp/en/invest/setting_up/section2/page11.html",
+    },
+    online: {
+      points: [
+        "The Certificate of Eligibility can be issued electronically and sent by email (since March 2023).",
+        "Online filing in Japan is open to staff of the hiring organisation, lawyers, administrative scriveners and holders of a My Number Card, so in practice the employer's side files.",
+        "The visa itself is applied for at the Japanese embassy or consulate.",
+      ],
+      portalLabel: "JETRO – Online and electronic procedures",
+      portalUrl: "https://www.jetro.go.jp/en/invest/setting_up/section2/page13.html",
+    },
+    quick: {
+      name: "Visa once you hold a Certificate of Eligibility",
+      time: "Generally 5 working days for the visa; the certificate comes first and takes longer",
+      points: [
+        "Highly Skilled Professionals (70 points or more) get priority processing.",
+        "You must enter Japan within 3 months of the certificate being issued.",
+        "How long the certificate takes was seen only in search excerpts: a standard 1 to 3 months.",
+      ],
+      sourceUrl: "https://www.jetro.go.jp/en/invest/setting_up/section2/page3.html",
+    },
+    notConfirmed: [
+      "Fees and certificate processing times: Japan's immigration and foreign ministry sites refused automated reading.",
+      "Which IT examinations qualify.",
+    ],
+    sources: [
+      { label: "JETRO – Statuses of residence for work", url: "https://www.jetro.go.jp/en/invest/setting_up/section2/page4.html" },
+      { label: "JETRO – Highly Skilled Professionals, J-Skip and J-Find", url: "https://www.jetro.go.jp/en/invest/setting_up/section2/page11.html" },
+      { label: "JETRO – Visa and landing procedures", url: "https://www.jetro.go.jp/en/invest/setting_up/section2/page3.html" },
+      { label: "JETRO – Online and electronic procedures", url: "https://www.jetro.go.jp/en/invest/setting_up/section2/page13.html" },
+    ],
+  },
+  {
+    id: "south-korea",
+    country: "South Korea",
+    authority: "Ministry of Justice (Korea Immigration Service)",
+    itPick: true,
+    whyHere:
+      "IT is a listed field for the E-7 professional visa, experience can stand in for a degree, and a points-based job-seeking visa lets you look for work from inside Korea.",
+    mainRoute: {
+      name: "E-7 visa (special occupation)",
+      jobOffer: "required",
+      points: [
+        "A contract with a Korean organisation, which sponsors the application in Korea.",
+        "A master's degree in the field, a Korean bachelor's degree, a foreign bachelor's degree plus 1 year of experience, or 5 years of experience.",
+        "The first visa allows a stay of up to 1 year.",
+      ],
+      cost: "Visa fee USD 60 single entry (91 days or more) or USD 90 multiple entry; varies by nationality",
+      sourceUrl: "https://overseas.mofa.go.kr/fi-en/brd/m_20979/view.do?seq=5",
+    },
+    noOfferRoute: {
+      name: "D-10 Job Seeking visa",
+      points: [
+        "At least 60 points; 6 months at first, extendable up to 2 years, with funds of about KRW 5.4 million.",
+        "Internships are allowed; ordinary employment needs a work visa.",
+      ],
+      sourceUrl: "https://overseas.mofa.go.kr/no-en/brd/m_25413/view.do?seq=22&page=1",
+    },
+    online: {
+      points: [
+        "The employer obtains a confirmation of visa issuance number from an immigration office in Korea.",
+        "The electronic visa (e-Visa) covers classes E-1, E-3, E-4, E-5 and Gold Card E-7 holders; other E-7 applicants apply at the embassy with the confirmation number.",
+        "The K-Tech Pass resident visa is issued online.",
+      ],
+      portalLabel: "Korea Visa Portal",
+      portalUrl: "https://www.visa.go.kr",
+    },
+    quick: {
+      name: "Visa with a confirmation of visa issuance number",
+      time: "About 3 working days at the embassy once you hold the number",
+      points: [
+        "Embassies quote 3 to 5 days with the number; without it, one embassy quotes 3 to 4 weeks for an E-7.",
+        "K-Tech Pass: a resident visa online within two weeks for qualifying tech specialists.",
+        "How long the employer's step in Korea takes was not stated on the pages read.",
+      ],
+      sourceUrl: "https://overseas.mofa.go.kr/my-en/brd/m_1914/view.do?seq=761534&page=1",
+    },
+    notConfirmed: [
+      "The 2026 minimum pay for E-7 (seen only in a search excerpt: KRW 31.12 million a year for E-7-1).",
+      "Whether ordinary E-7 applications can be filed through the Korea Visa Portal; the portal timed out.",
+    ],
+    sources: [
+      { label: "Korean Embassy in Finland – E-7 visa", url: "https://overseas.mofa.go.kr/fi-en/brd/m_20979/view.do?seq=5" },
+      { label: "Invest Korea (KOTRA) – E-7 recommendation", url: "https://www.investkorea.org/ik-en/cntnts/i-436/web.do" },
+      { label: "Korean Embassy in Norway – D-10 visa", url: "https://overseas.mofa.go.kr/no-en/brd/m_25413/view.do?seq=22&page=1" },
+      { label: "Korean Embassy in Finland – Visa issuance confirmation and e-Visa", url: "https://overseas.mofa.go.kr/fi-en/brd/m_9574/view.do?seq=615276&page=1" },
+      { label: "Korean Embassy in Malaysia – Processing with a confirmation number", url: "https://overseas.mofa.go.kr/my-en/brd/m_1914/view.do?seq=761534&page=1" },
+      { label: "Korean Embassy in the USA – Visa fees", url: "https://overseas.mofa.go.kr/us-en/brd/m_4502/view.do?seq=715889&page=1" },
+      { label: "Korea.net – K-Tech Pass", url: "https://www.korea.net/NewsFocus/policies/view?articleId=295392" },
+    ],
+  },
 ];
