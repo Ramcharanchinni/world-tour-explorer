@@ -54,7 +54,7 @@ export const jobSearchVisits: JobSearchVisit[] = [
     id: "south-korea",
     country: "South Korea",
     name: "Job Seeking visa (D-10-1)",
-    stay: "Up to 6 months at first, extendable up to 2 years",
+    stay: "6 months or less at first; since 29 October 2025 extendable 1 year at a time, up to 3 years",
     canWork: "Only job seeking and on-the-job training, including a short paid internship. Ordinary employment needs a work visa.",
     whoQualifies: [
       "You need at least 60 points, with at least 20 from the basic items of age, education and work experience.",

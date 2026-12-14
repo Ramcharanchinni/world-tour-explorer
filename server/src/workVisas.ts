@@ -399,7 +399,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         whoFor: "People with a university degree or comparable qualification and a well-paid job offer.",
         points: [
           "A concrete job offer of at least six months that matches your qualification.",
-          "Minimum gross salary of €50,700 a year in 2026.",
+          "Minimum gross salary of €50,700 a year in 2026; the amounts change each January and no 2027 figures were published when checked.",
           "A lower minimum of €45,934.20 applies to shortage occupations and to people who graduated in the last three years; the Federal Employment Agency must approve these.",
           "Issued for the length of the contract plus three months, up to four years.",
         ],
@@ -452,7 +452,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     notConfirmed: [
       "Embassy warnings about agents selling visas or appointments: the embassy pages could not be read directly. Search excerpts of them say appointments are free and no agent can influence them.",
-      "Whether German language skills are required for the IT specialist routes; the official overview lists none.",
+      "Whether German language skills are required for the IT specialist routes: the official overview lists none, but search excerpts of other official pages conflict.",
       "Which visa types the Consular Services Portal accepts online in your country.",
       "Whether EU, EEA and Swiss citizens need any work permit: the page read confirms only that no visa is needed.",
     ],
@@ -485,7 +485,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
           "The salary figures apply to nominations lodged from 1 July 2026 to 30 June 2027.",
           "Stay of up to 4 years.",
         ],
-        cost: "From AUD 4,015 for the main applicant and each dependant aged 18 or over; AUD 1,005 for each child",
+        cost: "From AUD 4,015 for the main applicant and each dependant aged 18 or over; AUD 1,005 for each child (from 1 July 2026). English tests, health checks and police certificates cost extra",
         processing: "Specialist Skills: half within 59 days, 90% within 3 months. Core Skills: half within 3 months, 90% within 9 months",
         sourceUrl: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482",
       },
@@ -530,7 +530,8 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     notConfirmed: [
       "The scam and workplace warnings above were seen only in search excerpts of the official pages, which refuse automated reading. Read the pages themselves.",
-      "Whether particular IT occupations are on the Core Skills Occupation List.",
+      "Australia's Home Affairs site refuses automated reading, so in the December 2026 review only the salary thresholds and visa charges could be re-confirmed, from the Federal Register of Legislation. The eligibility rules and processing times above were read earlier and not re-confirmed.",
+      "Whether ICT security specialists are on the Core Skills Occupation List. The legal list (latest version dated 7 November 2025) does include software engineers, developer programmers, analyst programmers, ICT business analysts, cyber security engineers, DevOps engineers and database administrators.",
       "An official statement on whether a job-seeker visa exists; none of the pages read mentions one.",
       "The Skilled Nominated visa (subclass 190), which adds state or territory nomination to the points test: its page could not be read.",
     ],
@@ -647,7 +648,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     notConfirmed: [
       "Fees for the jobseeker, Green and Golden visas through ICP, which serves Abu Dhabi; the fees shown are GDRFA Dubai's.",
-      "Whether the jobseeker visa allows one entry or several: the federal and Dubai pages differ.",
+      "Whether the jobseeker visa in Dubai allows more than one entry: the federal and ICP pages say single entry, while GDRFA Dubai says one or more visits.",
       "Abu Dhabi's TAMM service and the free zones (Dubai Internet City, DIFC, ADGM, Hub71): not described on the pages read.",
       "Fees for the virtual work residence.",
     ],
@@ -774,7 +775,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
   {
     id: "ireland",
     country: "Ireland",
-    authority: "the Department of Enterprise, Trade and Employment and Immigration Service Delivery",
+    authority: "the Department of Enterprise, Tourism and Employment and Immigration Service Delivery",
     jobSeekerAnswer:
       "No official page read describes a visa for coming to Ireland to look for work. People from outside the EEA need an employment permit, and an application needs a contract signed by you and the employer. Graduates of Irish colleges can stay on to work and look for a job under the Third Level Graduate Programme.",
     routes: [
@@ -785,7 +786,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         points: [
           "You must have secured a 2-year job offer.",
           "Minimum pay of €40,904 a year for an occupation on the Critical Skills list with a relevant degree; €36,848 if the qualification was gained in the last 12 months; €68,911 for other eligible occupations.",
-          "Either you or the employer can apply.",
+          "Either you or the employer can start the application; it is completed jointly on the online portal.",
           "No Labour Market Needs Test is required.",
           "The employer may not deduct the application fee from your pay or recover it from you.",
         ],
@@ -825,14 +826,14 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     steps: [
       "Get a job offer and a contract signed by you and the employer.",
-      "You or the employer apply on the Employment Permits Online portal and pay the fee.",
+      "You and the employer complete the application jointly on the Employment Permits Online portal, each with your own account, and pay the fee. Apply at least 12 weeks before the proposed start date.",
       "Wait for the permit; the Department publishes the date of the applications it is currently processing.",
       "If your nationality needs a visa, apply to the Irish embassy or consulate for an entry visa once you have the permit.",
       "After arriving, register with immigration; all permit holders must.",
     ],
     warnings: [
       "The Department says it will never ask you to disclose personal data by email or text message. Be alert to unexpected emails, texts or calls about permits or payments.",
-      "Its permits portal was taken offline in late 2026 after unauthorised activity, so treat messages about your application with extra care.",
+      "Its permits portal was taken offline from 26 October to 24 November 2026 after unauthorised activity, so treat messages about your application with extra care.",
       "By law the employer may not deduct the permit application fee from your pay or recover it from you.",
       "A permit lets you work only for the employer and in the occupation named on it.",
     ],
@@ -871,7 +872,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
           "Granted for the length of the contract, up to 5 years. The sponsoring employer needs no separate work permit for you.",
           "The amounts change every 1 January; a government business page says the 2027 rise is expected to be larger than usual, with proposals not yet passed by Parliament.",
         ],
-        cost: "€423, paid by the employer",
+        cost: "€423 in 2026, paid by the employer; fees change every 1 January",
         processing: "Legal maximum of 90 days; the IND says it tries to decide applications from recognised sponsors within 2 weeks",
         sourceUrl: "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
       },
@@ -929,7 +930,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
       "The employer applies for your entry visa (MVV) and residence permit together, online in the IND Business Portal or by post.",
       "After a positive decision, book an appointment at the Dutch embassy or consulate within 3 months to collect the MVV. Your passport must be valid for at least 6 months.",
       "Travel while the MVV is valid; it lasts 90 days.",
-      "Collect your residence document at an IND desk by appointment. You may work for up to 4 months without the document if the decision letter says so.",
+      "Collect your residence document at an IND desk by appointment. You may start work before you have the document if the positive decision sent to your employer says so.",
     ],
     warnings: [
       "Real IND emails end in @ind.nl and links start with ind.nl/. The IND never sends WhatsApp messages or text-message links asking you to update details, and never threatens you.",
@@ -1031,7 +1032,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     steps: [
       "Get a job. The employer must first advertise the vacancy in Sweden, the EU/EEA and Switzerland for at least 10 days.",
       "The employer starts the application in the Migration Agency's e-service and sends the details to the trade union.",
-      "You receive an email link, check the terms, attach your passport copy, signed contract and insurance proof, and pay by card. The application is registered only when you submit it.",
+      "You receive an email link, check the terms, attach your passport copy and signed contract (and insurance proof for jobs of one year or less), and pay by card. The application is registered only when you submit it.",
       "Most applicants do a digital passport check by app. You visit an embassy if asked to show your passport, called to an interview, or if you need a visa (fingerprints and photo for the residence permit card).",
       "Wait for the decision before travelling: first-time applicants must apply from outside Sweden.",
     ],
@@ -1044,7 +1045,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     notConfirmed: [
       "That an employee work permit must be in hand before you enter Sweden; the pages read state this only for the EU Blue Card.",
-      "Whether software developers fall in the occupation groups covered by the 30-day pledge for highly qualified workers.",
+      "The exact occupation code for a given software job; Statistics Sweden places IT architects and systems developers in the highly qualified groups that the 30-day pledge covers.",
       "The date the EU Blue Card salary threshold took effect; agency pages differ.",
       "The rule for Swiss citizens, seen only in a search excerpt: no work permit, but a residence permit for stays over 3 months.",
       "That paying for a job is itself illegal, and the penalties for the new offences.",
@@ -1078,7 +1079,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         points: [
           "A contract with a public or private organisation in Japan.",
           "Income equal to or higher than a Japanese person would receive in the same job.",
-          "A university degree, a Japanese vocational-school diploma, or more than 10 years of experience (related study counts).",
+          "A university degree in a subject related to the work, a diploma from a specialised vocational course in Japan, or more than 10 years of experience (time spent studying the subject counts).",
           "The degree and experience rules do not apply if you have passed an IT examination specified by the Minister of Justice.",
         ],
         sourceUrl: "https://www.jetro.go.jp/en/invest/setting_up/section2/page4.html",
@@ -1088,7 +1089,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         jobOffer: "required",
         whoFor: "People who score 70 points or more for education, experience, income and similar items, or who meet the J-Skip income levels.",
         points: [
-          "70 points gives a 5-year stay, priority processing, permission for a spouse to work, and permanent residence after 3 years.",
+          "70 points gives a 5-year stay, preferential processing, permission for a spouse to work, and permanent residence after 3 years.",
           "80 points gives permanent residence after 1 year.",
           "J-Skip skips the points: a master's degree or 10 or more years of experience, plus income of JPY 20 million or more.",
         ],
@@ -1165,7 +1166,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         whoFor: "People contracted with a Korean public or private organisation in fields designated by the Minister of Justice; IT is among the fields listed.",
         points: [
           "The sponsor files in Korea; you receive a visa issuance number and then apply at the Korean embassy.",
-          "Qualification on the route recommended by the trade agency KOTRA: a master's degree in the field, a Korean bachelor's degree, a foreign bachelor's degree plus 1 year of experience, or 5 years of experience.",
+          "Minimum pay in 2026 is KRW 31.12 million a year for the main professional class (E-7-1) and about KRW 26 million for the others, under a Ministry of Justice notice valid to 31 December 2026. For a recommendation letter from the trade agency KOTRA (the Gold Card route) you need a master's degree in the field, a Korean bachelor's degree, a foreign bachelor's degree plus 1 year of experience, or 5 years of experience.",
           "Documents: application form, passport, photo, employment contract, and proof of education or career.",
           "The first visa is single entry, valid for 3 months, for a stay of up to 1 year.",
           "The employer faces limits on further hiring if it has fewer than 5 Korean staff or if E-7 holders exceed 20% of its Korean workforce (50% in advanced sectors).",
@@ -1178,9 +1179,9 @@ export const workVisaGuides: WorkVisaGuide[] = [
         jobOffer: "not-required",
         whoFor: "People looking for professional work (visa classes E-1 to E-7) who score at least 60 points, with at least 20 from the basic items.",
         points: [
-          "6 months at first, extendable up to 2 years.",
-          "You need funds of about KRW 5.4 million.",
-          "Internships in professional fields are allowed for up to 1 year in total and 6 months per company; unskilled work is not allowed.",
+          "The first visa issued abroad is for 6 months or less. Since 29 October 2025 the stay can be extended 1 year at a time, up to 3 years in total.",
+          "You must show you can support yourself; no official page read gives an amount.",
+          "Internships in professional fields are allowed, for up to 1 year at a single company since 29 October 2025; unskilled work is not allowed.",
         ],
         processing: "About 10 working days, as stated by one Korean embassy",
         sourceUrl: "https://overseas.mofa.go.kr/no-en/brd/m_25413/view.do?seq=22&page=1",
@@ -1192,7 +1193,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         points: [
           "Top-Tier (from 2 April 2025) gives resident (F-2) status: a master's or doctorate from a top-100 university plus 8 years of experience, with pay of 3 times national income per head (KRW 149,865,000).",
           "Pay of 4 times national income per head (KRW 199,820,000) waives the degree and experience rules. Permanent residence is possible after 3 years.",
-          "K-Tech Pass: a resident (F-2-T) visa issued online within two weeks.",
+          "K-Tech Pass: a resident (F-2-T) visa issued online within two weeks of a complete file, for people with a contract at a Korean high-tech company; a points-based track opened on 2 July 2026.",
         ],
         sourceUrl: "https://www.korea.net/NewsFocus/policies/view?articleId=269172",
       },
@@ -1218,17 +1219,17 @@ export const workVisaGuides: WorkVisaGuide[] = [
       "Get a contract with a Korean organisation.",
       "The employer applies at an immigration office in Korea for confirmation of visa issuance and gives you the number.",
       "Apply at the Korean embassy or visa application centre with the number, your passport, photo, contract and proof of education or career.",
-      "Pay the visa fee: USD 60 for a single-entry stay of 91 days or more, USD 90 for multiple entry; it varies by nationality.",
+      "Pay the visa fee, which varies by embassy: USD 60 for a single-entry stay of 91 days or more at the embassy in the USA, EUR 54 in Finland. An E-7 visa is issued as single entry.",
       "Register for a residence card within 90 days of entering Korea.",
     ],
     warnings: [
       "Korean embassies have warned about visa fraud. Apply only through the embassy, its visa application centre or the Korea Visa Portal.",
       "The Immigration Contact Center answers on 1345 (+82-2-1345 from abroad). Since 27 May 2026, pressing 1 reaches a rights line for foreign residents in 20 languages.",
-      "A D-10 Job Seeking visa allows internships only; it does not allow unskilled work, and ordinary employment needs a work visa.",
+      "A D-10 Job Seeking visa allows job seeking and internships; it does not allow unskilled work.",
     ],
     notConfirmed: [
       "Korea's visa portal and immigration guide sites timed out, so most facts come from Korean embassy pages, which differ slightly by country.",
-      "The 2026 minimum pay for E-7, seen only in a search excerpt of a Ministry of Justice notice: KRW 31.12 million a year for E-7-1, and about KRW 26 million for the other E-7 classes.",
+      "The E-7 minimum pay for 2027, and the funds needed for a D-10 visa.",
       "The longest total stay on an E-7 and how extensions work.",
       "The penalty for working without permission, seen only in a search excerpt: up to 3 years in prison or a fine of up to KRW 30 million.",
       "That permanent residents (F-5) and marriage migrants (F-6) can work without restriction; seen only in search excerpts.",
@@ -1270,7 +1271,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
           "A short-stay permit is for less than 1 year.",
         ],
         cost: "Set by the canton; Zurich charges CHF 400 for an approved quota permit",
-        processing: "Expect to wait six to eight weeks; complex or first-time cases take longer",
+        processing: "SEM's general estimate is six to eight weeks for the whole file; complex or first-time cases take longer",
         sourceUrl: "https://www.sem.admin.ch/en/non-eu-efta-nationals",
       },
       {
@@ -1422,7 +1423,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     sources: [
       { label: "Life in Denmark – Residence for EU, EEA and Swiss citizens", url: "https://lifeindenmark.borger.dk/settle-in-denmark/residence-in-denmark/residence-in-denmark-for-eu-eea-swiss-citizens" },
-      { label: "Ministry of Foreign Affairs – Fraudulent job offers in Denmark", url: "https://um.dk/indien/en/travel-and-residence/practical-information/fraudulent-job-offers-in-denmark" },
+      { label: "Embassy of Denmark in India – Fraudulent job offers in Denmark", url: "https://um.dk/indien/en/travel-and-residence/practical-information/fraudulent-job-offers-in-denmark" },
       { label: "New to Denmark – Work (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work" },
       { label: "New to Denmark – Pay Limit Scheme (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-Limit-Scheme" },
       { label: "New to Denmark – Supplementary Pay Limit Scheme (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/The-Pay-Limit-Schemes/Supplementary-Pay-Limit-scheme" },
@@ -1448,7 +1449,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
           "Valid for 24 months.",
         ],
         cost: "€218 application fee",
-        processing: "The entire application process takes approximately eight weeks",
+        processing: "The entire application process takes approximately eight weeks; by law the residence authority must decide within eight weeks",
         sourceUrl: "https://www.migration.gv.at/en/types-of-immigration/permanent-immigration/skilled-workers-in-shortage-occupations/",
       },
       {
@@ -1517,7 +1518,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
       "Pay is checked against the law and collective agreements under Austria's rules against wage and social dumping; employers who underpay face fines.",
     ],
     notConfirmed: [
-      "A legal deadline for the decision: the official site gives only an approximate eight weeks for the whole process.",
+      "The salary minimums for 2027. (The legal deadline is confirmed: the residence authority must decide within eight weeks.)",
       "The shortage list for 2027; only the 2026 list was published on the pages read.",
       "Any way to file the application online; the pages read describe applying in person.",
       "Whether further fees are charged when the card is issued.",
@@ -1558,7 +1559,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
           "You may not work, even remotely, before the permit is granted unless the police confirm an early employment start.",
         ],
         cost: "NOK 6,300",
-        processing: "Up to 1.5 months for a first-time skilled worker application (figure updated 26 November 2026)",
+        processing: "UDI may take up to 1.5 months before it starts on a first-time application handed in abroad (figure updated 26 November 2026); the time to finish varies",
         sourceUrl: "https://www.udi.no/en/want-to-apply/work-immigration/skilled-workers/",
       },
       {
@@ -1567,7 +1568,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
         whoFor: "Graduates and researchers finishing in Norway, and skilled people from visa-free countries.",
         points: [
           "After a degree or research in Norway: up to 1 year, with the right to work full or part time but not self-employed. You need funds of NOK 28,448 a month.",
-          "Skilled job seekers with visa-free citizenship: up to 6 months, no right to work, funds of NOK 155,034, then 1 year outside Norway before another such permit.",
+          "Skilled job seekers with visa-free citizenship: up to 6 months, no right to work, funds of at least NOK 28,448 a month (the official page also prints a total of NOK 155,034, which does not match), then 1 year outside Norway before another such permit.",
           "For citizens of a country that needs a visa, UDI's site showed only the graduate option.",
         ],
         sourceUrl: "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/",
@@ -1698,7 +1699,7 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     steps: [
       "Get a job; check the salary minimum for the region where you will work.",
-      "The employer applies online through the Working in Belgium one-stop counter. A foreign employer needs a representative in Belgium. In Brussels the portal has been mandatory since 4 May 2026.",
+      "The employer applies online through the Working in Belgium one-stop counter. A foreign employer needs a representative in Belgium. The portal is mandatory in Brussels and for new applications in Flanders.",
       "The region decides on the work authorisation, then the Immigration Office decides on residence and issues a document called Annex 46.",
       "If you are abroad, apply for a visa D at the Belgian embassy or consulate with your passport and the Annex 46.",
       "Register with your municipality within 8 working days of arriving; you then receive the electronic single permit.",
@@ -1806,8 +1807,8 @@ export const workVisaGuides: WorkVisaGuide[] = [
     ],
     notConfirmed: [
       "The rules are in transition: the official salaried-worker page is marked as being updated and still shows some earlier figures. A bill on a single permit, not yet in force, would give a first permit of up to 2 years.",
-      "How long the visa D decision takes for salaried workers, and the visa fee.",
-      "How long the first residence permit lasts under the current rules, and whether it is limited to one sector and profession.",
+      "How long the visa D decision takes for salaried workers. The visa fee is €50 at the New Delhi embassy; other posts appear to differ.",
+      "Whether the first residence permit, which lasts up to 2 years, is limited to one sector and profession, and whether a new single-permit law is already in force: the English and French versions of the official page differ.",
       "For the EU Blue Card: the degree or experience rules, the fee and the card's length; these were seen only in search excerpts.",
       "The Work in Luxembourg site could not be read.",
     ],
