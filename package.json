@@ -1,0 +1,17 @@
+{
+  "name": "world-tour-explorer-project",
+  "version": "1.0.0",
+  "private": true,
+  "description": "World Tour Explorer: Expo app (web, iOS, Android) and Node API",
+  "scripts": {
+    "setup": "npm install --prefix server && npm install --prefix app",
+    "server": "npm run dev --prefix server",
+    "web": "npm run web --prefix app",
+    "ios": "npm run ios --prefix app",
+    "android": "npm run android --prefix app",
+    "build": "npm run build:web --prefix app",
+    "start": "npm run start --prefix server",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix app",
+    "test": "npm test --prefix server"
+  }
+}
