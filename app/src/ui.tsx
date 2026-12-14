@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Linking, Platform, Pressable, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
+import { Linking, Platform, Pressable, ScrollView, StyleSheet, Text, View, type StyleProp, type ViewStyle } from "react-native";
 import type { Category } from "./api";
 
 export const colors = {
@@ -137,6 +137,42 @@ export function Button({
   );
 }
 
+/** A row of tabs; only the selected tab's content is shown by the caller. */
+export function Tabs<K extends string>({
+  tabs,
+  selected,
+  onSelect,
+  color = colors.brand,
+  small,
+}: {
+  tabs: { key: K; label: string }[];
+  selected: K;
+  onSelect: (key: K) => void;
+  color?: string;
+  small?: boolean;
+}) {
+  return (
+    <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.tabsScroll} contentContainerStyle={styles.tabsRow}>
+      <View style={styles.tabsInner} accessibilityRole="tablist">
+        {tabs.map((tab) => {
+          const active = tab.key === selected;
+          return (
+            <Pressable
+              key={tab.key}
+              onPress={() => onSelect(tab.key)}
+              accessibilityRole="tab"
+              accessibilityState={{ selected: active }}
+              style={[styles.tabItem, small && styles.tabItemSmall, active && { borderBottomColor: color }]}
+            >
+              <Text style={[styles.tabLabel, small && { fontSize: 14 }, active && { color, fontWeight: "800" }]}>{tab.label}</Text>
+            </Pressable>
+          );
+        })}
+      </View>
+    </ScrollView>
+  );
+}
+
 export function Section({ title, tone, children }: { title: string; tone?: Tone; children: React.ReactNode }) {
   const color = tone ? tones[tone][0] : null;
   return (
@@ -269,6 +305,12 @@ export const styles = StyleSheet.create({
   notice: { borderRadius: 12, padding: 12, marginBottom: 12 },
   noticeText: { fontSize: 14, lineHeight: 20 },
   link: { color: colors.brand, fontSize: 15, fontWeight: "600", paddingVertical: 4 },
+  tabsScroll: { flexGrow: 0, marginBottom: 12 },
+  tabsRow: { flexGrow: 1 },
+  tabsInner: { flexDirection: "row", flexGrow: 1, borderBottomWidth: 1, borderBottomColor: colors.line },
+  tabItem: { paddingHorizontal: 7, paddingVertical: 11, borderBottomWidth: 3, borderBottomColor: "transparent", marginBottom: -1 },
+  tabItemSmall: { paddingHorizontal: 9, paddingVertical: 8 },
+  tabLabel: { fontSize: 14, fontWeight: "600", color: colors.muted },
   banner: { borderRadius: 18, padding: 18, marginBottom: 14 },
   bannerTitle: { fontSize: 24, fontWeight: "800", color: "#FFFFFF" },
   bannerSubtitle: { fontSize: 15, lineHeight: 21, color: "#FFFFFF", marginTop: 6 },

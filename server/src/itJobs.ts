@@ -14,6 +14,8 @@ export interface ItJobCountry {
   id: string;
   country: string;
   authority: string;
+  /** True for the five picked for IT jobs; the rest appear only under Apply online and Quick visas. */
+  topFive: boolean;
   whyHere: string;
   mainRoute: { name: string; jobOffer: WorkRoute["jobOffer"]; points: string[]; cost?: string; sourceUrl: string };
   /** A way in without a job offer, when the country has one. */
@@ -35,6 +37,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "australia",
     country: "Australia",
     authority: "Department of Home Affairs",
+    topFive: true,
     whyHere:
       "The Skills in Demand visa has a Specialist Skills stream for higher-paid professionals in almost any occupation, and there is a points-tested permanent visa that needs no employer.",
     mainRoute: {
@@ -91,6 +94,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "canada",
     country: "Canada",
     authority: "Immigration, Refugees and Citizenship Canada (IRCC) and Employment and Social Development Canada (ESDC)",
+    topFive: true,
     whyHere:
       "The Global Talent Stream names IT occupations directly, including software engineers, developers, data scientists and cybersecurity specialists, and comes with two-week work permit processing.",
     mainRoute: {
@@ -150,6 +154,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "germany",
     country: "Germany",
     authority: "Federal Employment Agency and the Federal Government's Make it in Germany portal",
+    topFive: true,
     whyHere:
       "Germany has a route for experienced IT specialists who have no university degree, and the Opportunity Card lets you come to look for a job without an offer.",
     mainRoute: {
@@ -210,6 +215,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "united-kingdom",
     country: "United Kingdom",
     authority: "UK Visas and Immigration (GOV.UK)",
+    topFive: true,
     whyHere:
       "The Global Talent visa has a digital technology route that needs no job offer, and Skilled Worker decisions from abroad usually take three weeks.",
     mainRoute: {
@@ -270,6 +276,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "united-states",
     country: "United States",
     authority: "U.S. Citizenship and Immigration Services (USCIS)",
+    topFive: true,
     whyHere:
       "The H-1B is the main visa for degree-level technology jobs. It depends entirely on an employer and an annual selection, so it is the hardest of the five to plan around.",
     mainRoute: {
@@ -315,6 +322,140 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "How to request premium processing", url: `${USCIS}/forms/all-forms/how-do-i-request-premium-processing` },
       { label: "Premium processing fees", url: `${USCIS}/newsroom/alerts/uscis-to-increase-premium-processing-fees` },
       { label: "Other temporary worker visas (L-1, O-1 and more)", url: `${USCIS}/working-in-the-united-states/temporary-nonimmigrant-workers` },
+    ],
+  },
+  {
+    id: "new-zealand",
+    country: "New Zealand",
+    authority: "Immigration New Zealand",
+    topFive: false,
+    whyHere: "Work and skilled-residence visas all start with a job from an accredited employer. See the country guide for the full picture.",
+    mainRoute: {
+      name: "Accredited Employer Work Visa (AEWV)",
+      jobOffer: "required",
+      points: [
+        "The job must be with an accredited employer, at least 30 hours a week, and pay at least the required rate.",
+        "You need 2 or more years of relevant experience, or a qualification at level 4 or higher.",
+        "Stay of up to 5 years for most jobs.",
+      ],
+      cost: "From NZD 1,540",
+      sourceUrl: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa",
+    },
+    online: {
+      points: [
+        "The Accredited Employer Work Visa is applied for online: your employer emails you the link to apply.",
+        "Partners and children cannot be included in that application.",
+        "For the Skilled Migrant Category you submit an expression of interest first and apply if invited.",
+      ],
+      portalLabel: "Immigration New Zealand: Accredited Employer Work Visa",
+      portalUrl: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa",
+    },
+    quick: {
+      name: "Accredited Employer Work Visa",
+      time: "80% of applications within 5.5 weeks",
+      points: [
+        "This is the published time for the standard application; no separate priority service was found on the official pages.",
+        "The Straight to Residence Visa, for Green List Tier 1 jobs, is decided within 4 months for 80% of applications.",
+      ],
+      sourceUrl: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa",
+    },
+    notConfirmed: [
+      "Whether Immigration New Zealand offers any priority or urgent processing.",
+      "Which IT occupations are on the Green List: it is a search tool, so look up your own role.",
+    ],
+    sources: [
+      { label: "Immigration NZ – Accredited Employer Work Visa", url: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/accredited-employer-work-visa" },
+      { label: "Immigration NZ – Straight to Residence Visa", url: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/straight-to-residence-visa" },
+      { label: "Immigration NZ – Skilled Migrant Category Resident Visa", url: "https://www.immigration.govt.nz/new-zealand-visas/visas/visa/skilled-migrant-category-resident-visa" },
+    ],
+  },
+  {
+    id: "finland",
+    country: "Finland",
+    authority: "Finnish Immigration Service (Migri)",
+    topFive: false,
+    whyHere: "Non-EU citizens need a job in Finland first, and specialists get one of the fastest decisions in this list. See the country guide for the full picture.",
+    mainRoute: {
+      name: "Residence permit for an employed person",
+      jobOffer: "required",
+      points: [
+        "You apply yourself; the employer cannot apply on your behalf.",
+        "Your employer adds the terms of employment, and processing starts only once they are attached.",
+        "You usually cannot work while your first permit is being processed.",
+      ],
+      sourceUrl: "https://www.infofinland.fi/en/moving-to-finland/non-eu-citizens/work-in-finland",
+    },
+    online: {
+      points: [
+        "Apply and pay online in the Enter Finland service.",
+        "Your employer adds the terms of employment through the employer's side of Enter Finland.",
+        "You must still visit a Finnish embassy or consulate within three months to prove your identity and show the original documents.",
+      ],
+      portalLabel: "InfoFinland: how to apply through Enter Finland",
+      portalUrl: "https://www.infofinland.fi/en/moving-to-finland/non-eu-citizens/work-in-finland",
+    },
+    quick: {
+      name: "Specialist permit fast track",
+      time: "At most two weeks",
+      points: [
+        "For specialists. You must apply and pay online in Enter Finland, then visit a diplomatic mission within five working days.",
+        "You can apply for a D visa at the same time; it is valid for 100 days and has its own fee.",
+      ],
+      sourceUrl: "https://www.infofinland.fi/en/moving-to-finland/non-eu-citizens/work-in-finland",
+    },
+    notConfirmed: [
+      "Fees and the salary needed to count as a specialist: Migri's own pages could not be read.",
+      "Standard processing times outside the fast track.",
+    ],
+    sources: [
+      { label: "InfoFinland – Work in Finland (non-EU citizens)", url: "https://www.infofinland.fi/en/moving-to-finland/non-eu-citizens/work-in-finland" },
+      { label: "Work in Finland – Work-based residence permits", url: "https://www.workinfinland.com/en/get-started/moving-to-finland/work-based-residence-permits/" },
+      { label: "Finnish Immigration Service (Migri) – confirm fees and salary limits here", url: "https://migri.fi/en/working-in-finland" },
+    ],
+  },
+  {
+    id: "poland",
+    country: "Poland",
+    authority: "the Office for Foreigners (UdSC)",
+    topFive: false,
+    whyHere: "The employer gets a work permit first and you then apply for a national visa. See the country guide for the full picture.",
+    mainRoute: {
+      name: "Work permit, then national (type D) visa",
+      jobOffer: "required",
+      points: [
+        "The employer applies for the work permit; with it you apply at the Polish consulate for a national visa.",
+        "A permit is valid for up to 3 years, or 1 year in some cases.",
+      ],
+      cost: "Work permit PLN 400, paid by the employer; national visa EUR 135 (fee announced 1 June 2024)",
+      sourceUrl: "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/",
+    },
+    online: {
+      points: [
+        "The employer applies for the work permit electronically through praca.gov.pl.",
+        "You register your visa application in e-Konsulat, then attend the consulate in person. Poland has no e-visa.",
+        "Once in Poland, residence and work permits are applied for online only, through the MOS portal, followed by a visit for fingerprints and a signature.",
+      ],
+      portalLabel: "Office for Foreigners: about the MOS online system",
+      portalUrl: "https://www.gov.pl/web/udsc-en/basic-information-about-the-mos-system",
+    },
+    quick: {
+      name: "Declaration on entrusting work",
+      time: "Typically verified within 7 business days",
+      points: [
+        "Only for citizens of Armenia, Belarus, Moldova and Ukraine; allows work for up to 24 months.",
+        "The employer submits it through praca.gov.pl and pays PLN 400.",
+        "For everyone else no faster service was found; the residence and work permit has a stated time of 60 days.",
+      ],
+      sourceUrl: "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/statement-on-entrusting-work-to-a-foreigner/",
+    },
+    notConfirmed: [
+      "How long a work permit takes to process: the official portal gives no figure.",
+      "Whether the national visa fee is still EUR 135 in 2026.",
+    ],
+    sources: [
+      { label: "MOS portal – Work permit", url: "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/work-permit/" },
+      { label: "MOS portal – Declaration on entrusting work", url: "https://www.mos.cudzoziemcy.gov.pl/en/categories-information/doing-the-job/statement-on-entrusting-work-to-a-foreigner/" },
+      { label: "Ministry of Foreign Affairs – Visas", url: "https://www.gov.pl/web/diplomacy/visas" },
     ],
   },
 ];

@@ -155,6 +155,7 @@ export interface ItJobCountry {
   id: string;
   country: string;
   authority: string;
+  topFive?: boolean;
   whyHere: string;
   mainRoute: { name: string; jobOffer: WorkRoute["jobOffer"]; points: string[]; cost?: string; sourceUrl: string };
   /** A way in without a job offer, when the country has one. */
