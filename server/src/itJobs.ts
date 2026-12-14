@@ -853,4 +853,81 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "Korea.net – K-Tech Pass", url: "https://www.korea.net/NewsFocus/policies/view?articleId=295392" },
     ],
   },
+  {
+    id: "switzerland",
+    country: "Switzerland",
+    authority: "State Secretariat for Migration (SEM) and the cantons",
+    itPick: false,
+    whyHere:
+      "Switzerland admits only highly qualified workers from outside the EU/EFTA, under a yearly quota that was not used up in 2025 or by autumn 2026. The employer runs the whole permit application.",
+    mainRoute: {
+      name: "Work permit for non-EU/EFTA nationals (L or B permit)",
+      jobOffer: "required",
+      points: [
+        "For managers, specialists and skilled professionals with a degree and a number of years of experience.",
+        "The employer must prove that nobody suitable is available from Switzerland or the EU/EFTA, and must pay the customary Swiss salary.",
+        "Quota of 8,500 permits a year in 2026 and 2027.",
+      ],
+      cost: "Set by the canton; Zurich charges CHF 400",
+      sourceUrl: "https://www.sem.admin.ch/en/non-eu-efta-nationals",
+    },
+    online: {
+      points: [
+        "The employer, not you, applies to the cantonal authority.",
+        "Some cantons take the application online: Zurich uses its ZHservices portal and also names EasyGov.",
+        "You apply for the national (category D) visa at the Swiss embassy; SEM links the swiss-visa.ch portal for visa applications.",
+        "Registering with the commune after arrival is done locally, within 14 days.",
+      ],
+      portalLabel: "SEM – Non-EU/EFTA nationals",
+      portalUrl: "https://www.sem.admin.ch/en/non-eu-efta-nationals",
+    },
+    notConfirmed: [
+      "A fast-track route: none is described. SEM says to expect six to eight weeks for the permit, and one to several months for the visa.",
+      "Which cantons accept online applications today.",
+    ],
+    sources: [
+      { label: "SEM – Non-EU/EFTA nationals", url: "https://www.sem.admin.ch/en/non-eu-efta-nationals" },
+      { label: "SEM – Questions and answers on working", url: "https://www.sem.admin.ch/en/faq-working" },
+      { label: "SEM – Quotas for 2027 (25 November 2026)", url: "https://www.sem.admin.ch/en/newnsb/dvHGtzzJ-yR0" },
+      { label: "SEM – Questions and answers on entry", url: "https://www.sem.admin.ch/en/faq-entry" },
+      { label: "Canton of Zurich – Applying for a work permit (in German)", url: "https://www.zh.ch/de/wirtschaft-arbeit/erwerbstaetigkeit-auslaender/arbeitsbewilligung-beantragen.html" },
+    ],
+  },
+  {
+    id: "denmark",
+    country: "Denmark",
+    authority: "Danish Agency for International Recruitment and Integration (SIRI)",
+    itPick: false,
+    whyHere:
+      "Denmark's schemes are tied to salary or to a shortage list that has included IT occupations, and applications are made online. The official site could not be opened, so treat this entry as an outline to confirm.",
+    mainRoute: {
+      name: "Pay Limit Scheme or Positive List",
+      jobOffer: "required",
+      points: [
+        "The official page could not be opened; this outline comes from search excerpts of it.",
+        "Either a job offer with a salary above the yearly minimum, or a job offer in an occupation on the Positive List for People with a Higher Education.",
+        "Salary is paid into a Danish bank account in your own name.",
+      ],
+      sourceUrl: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-Limit-Scheme",
+    },
+    online: {
+      points: [
+        "The official page could not be opened; this outline comes from search excerpts of it.",
+        "Create a case order ID and pay the fee on the New to Denmark site, then submit the online application; the employer completes one part and you the other.",
+        "Not everything is online: fingerprints and a photo are recorded in person within 14 days, at a Danish mission, a visa application centre or a SIRI branch.",
+      ],
+      portalLabel: "New to Denmark – Work",
+      portalUrl: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work",
+    },
+    notConfirmed: [
+      "All figures: the 2026 salary minimums (DKK 552,000 and DKK 446,000), the DKK 6,810 fee and processing of about 1 month were seen only in search excerpts.",
+      "The fast-track scheme for certified employers, including a quick job start on a provisional permit, could not be confirmed, so no quick route is shown.",
+    ],
+    sources: [
+      { label: "New to Denmark – Work (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work" },
+      { label: "New to Denmark – Pay Limit Scheme (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Pay-Limit-Scheme" },
+      { label: "New to Denmark – Fast-track scheme (to re-check by hand)", url: "https://www.nyidanmark.dk/en-GB/You-want-to-apply/Work/Fast-track" },
+      { label: "Ministry of Foreign Affairs – Fraudulent job offers in Denmark", url: "https://um.dk/indien/en/travel-and-residence/practical-information/fraudulent-job-offers-in-denmark" },
+    ],
+  },
 ];
