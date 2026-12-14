@@ -1,0 +1,320 @@
+// Five countries picked for people looking for IT jobs abroad, with how to apply
+// online and the fastest published service for each.
+//
+// The choice of countries is ours, not an official ranking; they are listed
+// alphabetically. Every fact was read from the official pages under `sources`
+// on IT_JOBS_CHECKED_ON. Anything an official page did not confirm is listed
+// under `notConfirmed` instead of being filled from memory.
+
+import type { WorkRoute } from "./workVisas.ts";
+
+export const IT_JOBS_CHECKED_ON = "2026-12-13";
+
+export interface ItJobCountry {
+  id: string;
+  country: string;
+  authority: string;
+  whyHere: string;
+  mainRoute: { name: string; jobOffer: WorkRoute["jobOffer"]; points: string[]; cost?: string; sourceUrl: string };
+  /** A way in without a job offer, when the country has one. */
+  noOfferRoute?: { name: string; points: string[]; sourceUrl: string };
+  online: { points: string[]; portalLabel: string; portalUrl: string };
+  quick?: { name: string; time: string; points: string[]; sourceUrl: string };
+  notConfirmed: string[];
+  sources: { label: string; url: string }[];
+}
+
+const AU = "https://immi.homeaffairs.gov.au";
+const CA = "https://www.canada.ca/en";
+const BA = "https://www.arbeitsagentur.de/vor-ort/zav/working-and-living-in-germany/iss-en";
+const MIIG = "https://www.make-it-in-germany.com/fileadmin/1_Rebrush_2022";
+const USCIS = "https://www.uscis.gov";
+
+export const itJobCountries: ItJobCountry[] = [
+  {
+    id: "australia",
+    country: "Australia",
+    authority: "Department of Home Affairs",
+    whyHere:
+      "The Skills in Demand visa has a Specialist Skills stream for higher-paid professionals in almost any occupation, and there is a points-tested permanent visa that needs no employer.",
+    mainRoute: {
+      name: "Skills in Demand visa (subclass 482)",
+      jobOffer: "required",
+      points: [
+        "An approved employer sponsors and nominates you; the employer lodges the nomination first.",
+        "You need at least one year of relevant work experience.",
+        "Specialist Skills stream: salary of at least AUD 146,576 (nominations lodged 1 July 2026 to 30 June 2027).",
+        "Core Skills stream: an occupation on the Core Skills Occupation List and salary of at least AUD 79,423.",
+        "Stay of up to 4 years.",
+      ],
+      cost: "From AUD 4,015 for the main applicant and each dependant aged 18 or over; AUD 1,005 for each child",
+      sourceUrl: `${AU}/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482`,
+    },
+    noOfferRoute: {
+      name: "Skilled Independent visa (subclass 189), points-tested",
+      points: [
+        "Submit an expression of interest in SkillSelect; you can apply only if invited.",
+        "Under 45 when invited, at least 65 points, an occupation on the skilled list and a skills assessment.",
+        "Permanent visa. Charge from AUD 6,135 for the main applicant.",
+        "Published processing: half of applications in 3 months, 90% in 10 months.",
+      ],
+      sourceUrl: `${AU}/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested`,
+    },
+    online: {
+      points: ["You apply for the Skills in Demand visa online in ImmiAccount.", "Expressions of interest for points-tested visas go through SkillSelect."],
+      portalLabel: "Applying online in ImmiAccount",
+      portalUrl: `${AU}/help-support/applying-online-or-on-paper/online`,
+    },
+    quick: {
+      name: "Specialist Skills stream",
+      time: "Half of applications decided within 59 days",
+      points: [
+        "Published times for this stream: 25% within 36 days, 50% within 59 days, 90% within 3 months.",
+        "The Core Skills stream is slower: 50% within 3 months, 90% within 9 months.",
+        "The government's Migration Strategy committed to a 7-day median for this stream; the published figures above are what is being achieved.",
+        "Your employer's sponsorship and nomination are processed first (medians of 19 and 24 days).",
+      ],
+      sourceUrl: `${AU}/visas/getting-a-visa/visa-processing-times/global-visa-processing-times`,
+    },
+    notConfirmed: [
+      "Whether particular IT occupations are on the Core Skills Occupation List.",
+      "An official statement on whether a job-seeker visa exists; none of the pages read mentions one.",
+    ],
+    sources: [
+      { label: "Skills in Demand visa (subclass 482)", url: `${AU}/visas/getting-a-visa/visa-listing/skills-in-demand-visa-subclass-482` },
+      { label: "Salary requirements for nominations", url: `${AU}/visas/employing-and-sponsoring-someone/sponsoring-workers/nominating-a-position/salary-requirements` },
+      { label: "Visa processing times", url: `${AU}/visas/getting-a-visa/visa-processing-times/global-visa-processing-times` },
+      { label: "Skilled Independent visa (subclass 189)", url: `${AU}/visas/getting-a-visa/visa-listing/skilled-independent-189/points-tested` },
+    ],
+  },
+  {
+    id: "canada",
+    country: "Canada",
+    authority: "Immigration, Refugees and Citizenship Canada (IRCC) and Employment and Social Development Canada (ESDC)",
+    whyHere:
+      "The Global Talent Stream names IT occupations directly, including software engineers, developers, data scientists and cybersecurity specialists, and comes with two-week work permit processing.",
+    mainRoute: {
+      name: "Global Talent Stream work permit",
+      jobOffer: "required",
+      points: [
+        "The Canadian employer applies; you cannot apply for this stream yourself.",
+        "Category B covers occupations on the Global Talent Occupations List, which includes software engineers and designers, software developers and programmers, web developers, data scientists, cybersecurity specialists and database analysts.",
+        "Category A is for a unique and specialised position at a company referred by a designated partner.",
+        "The employer pays a fee of $1,000 for each position and may not recover it from the worker.",
+      ],
+      cost: "Work permit CAD 155 per person, plus biometrics CAD 85 where required",
+      sourceUrl: `${CA}/employment-social-development/services/foreign-workers/global-talent/requirements.html`,
+    },
+    noOfferRoute: {
+      name: "Express Entry (permanent residence)",
+      points: [
+        "An online points-ranked system; the highest-ranked candidates are invited to apply.",
+        "IRCC's service standard is 180 days for 80% of applications.",
+        "There is a STEM category for targeted invitations, but of the IT occupations it lists only cybersecurity specialists; software developers and engineers are not in it.",
+      ],
+      sourceUrl: `${CA}/immigration-refugees-citizenship/services/immigrate-canada/express-entry.html`,
+    },
+    online: {
+      points: [
+        "Most people must apply for a work permit online.",
+        "Work permits and Express Entry profiles both go through the IRCC secure account.",
+        "An Express Entry profile must be completed and submitted within 60 days of starting it.",
+      ],
+      portalLabel: "IRCC secure account",
+      portalUrl: `${CA}/immigration-refugees-citizenship/services/application/account.html`,
+    },
+    quick: {
+      name: "Global Skills Strategy two-week processing",
+      time: "Work permit in 2 weeks",
+      points: [
+        "ESDC says IRCC aims to process these work permits in 2 weeks, 80% of the time; the employer's assessment is processed in 10 business days, 80% of the time.",
+        "For workers with a positive Global Talent Stream assessment, and some exempt workers in managerial or professional jobs.",
+        "You must apply online from outside Canada with a complete application, pay the fees, include a medical exam if needed, and give biometrics within 2 weeks.",
+        "A spouse or partner and dependent children qualify if they apply at the same time.",
+      ],
+      sourceUrl: `${CA}/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/2-week-processing.html`,
+    },
+    notConfirmed: [
+      "IRCC's own pages call it two-week processing without giving a percentage; the 80% figure is from ESDC.",
+      "The Global Talent Occupations List is labelled as updated December 2022.",
+    ],
+    sources: [
+      { label: "Global Talent Stream", url: `${CA}/employment-social-development/services/foreign-workers/global-talent.html` },
+      { label: "Global Talent Stream requirements and occupations list", url: `${CA}/employment-social-development/services/foreign-workers/global-talent/requirements.html` },
+      { label: "Global Skills Strategy: who is eligible", url: `${CA}/immigration-refugees-citizenship/services/work-canada/hire-temporary-foreign/global-skills-strategy/eligibility.html` },
+      { label: "Express Entry category-based selection", url: `${CA}/immigration-refugees-citizenship/services/immigrate-canada/express-entry/rounds-invitations/category-based-selection.html` },
+      { label: "IRCC service standards", url: `${CA}/immigration-refugees-citizenship/corporate/mandate/service-declaration/service-standards.html` },
+    ],
+  },
+  {
+    id: "germany",
+    country: "Germany",
+    authority: "Federal Employment Agency and the Federal Government's Make it in Germany portal",
+    whyHere:
+      "Germany has a route for experienced IT specialists who have no university degree, and the Opportunity Card lets you come to look for a job without an offer.",
+    mainRoute: {
+      name: "EU Blue Card",
+      jobOffer: "required",
+      points: [
+        "For people with a university degree or comparable qualification and a job offer of at least six months that matches it.",
+        "Minimum gross salary of €50,700 a year in 2026.",
+        "A lower minimum of €45,934.20 applies to shortage occupations and to graduates of the last three years.",
+        "IT specialists without a degree can qualify with at least 3 years of IT experience in the past 7 years at that lower salary.",
+        "A separate IT specialist permit needs 2 years of experience in the past 5 and a salary of €45,630.",
+      ],
+      cost: "Visa fee €75, paid in local currency",
+      sourceUrl: `${BA}/issue-03-2026/blue-card`,
+    },
+    noOfferRoute: {
+      name: "Opportunity Card (Chancenkarte)",
+      points: [
+        "Lets you enter Germany to look for work; issued for up to one year.",
+        "You must show funds of €1,091 a month (2026), for example in a blocked account.",
+        "Recognised skilled workers need no points. Others need a qualification, German at A1 or English at B2, and at least six points.",
+        "You may work a side job of up to 20 hours a week and do trial work of up to two weeks at a time.",
+      ],
+      sourceUrl: `${BA}/issue-02-2026/opportunity-card`,
+    },
+    online: {
+      points: [
+        "Create an account on the Federal Foreign Office's Consular Services Portal and apply for your visa online.",
+        "If the online service is not yet offered in your country, contact the German embassy or consulate.",
+      ],
+      portalLabel: "Consular Services Portal",
+      portalUrl: "https://digital.diplo.de/",
+    },
+    quick: {
+      name: "Fast-track procedure for skilled workers",
+      time: "Visa decision normally within 3 weeks of a complete application",
+      points: [
+        "Your employer starts it at the local foreigners authority with a power of attorney from you; the fee is €411.",
+        "The embassy gives a visa appointment within three weeks and normally decides within three weeks of complete documents.",
+        "The Employment Agency's approval counts as given after one week; recognition of a qualification is decided within two months.",
+        "Without the fast track, Blue Card visa times vary widely from one embassy to another.",
+      ],
+      sourceUrl: `${MIIG}/b_Arbeitgeber/PDF-Dateien/2024_Beschleunigtes_Fachkraefteverfahren_DE.pdf`,
+    },
+    notConfirmed: [
+      "Which visa types the Consular Services Portal accepts online in your country.",
+      "Whether the €411 fee and the fast-track deadlines have changed: the official leaflet read is dated January 2024 and is in German.",
+      "Whether German language skills are required for the IT specialist routes; the official overview lists none.",
+    ],
+    sources: [
+      { label: "Federal Employment Agency: EU Blue Card", url: `${BA}/issue-03-2026/blue-card` },
+      { label: "Federal Employment Agency: Opportunity Card", url: `${BA}/issue-02-2026/opportunity-card` },
+      { label: "Make it in Germany: Blue Card visa steps (PDF)", url: `${MIIG}/a_Fachkraefte/PDF-Dateien/3_Visum_u_Aufenthalt/Visagrafik_EN/Visum_Blaue_Karte_EN.pdf` },
+      { label: "Make it in Germany: visa options for IT specialists (PDF)", url: `${MIIG}/a_Fachkraefte/PDF-Dateien/3_Visum_u_Aufenthalt/Visagrafik_EN/Visaoptionen_IT_aus_Drittstaaten_EN.pdf` },
+    ],
+  },
+  {
+    id: "united-kingdom",
+    country: "United Kingdom",
+    authority: "UK Visas and Immigration (GOV.UK)",
+    whyHere:
+      "The Global Talent visa has a digital technology route that needs no job offer, and Skilled Worker decisions from abroad usually take three weeks.",
+    mainRoute: {
+      name: "Skilled Worker visa",
+      jobOffer: "required",
+      points: [
+        "You need a confirmed job offer from an approved employer and a certificate of sponsorship, and must apply within 3 months of getting it.",
+        "Salary of at least £41,700 a year or the going rate for the job, whichever is higher; £33,400 in some cases, such as under 26 or a recent graduate.",
+        "English at level B2.",
+        "You must show £1,270 in savings unless your employer certifies your maintenance.",
+      ],
+      cost: "£819 (up to 3 years) or £1,618 (longer) from outside the UK, plus a healthcare surcharge of usually £1,035 a year",
+      sourceUrl: "https://www.gov.uk/skilled-worker-visa",
+    },
+    noOfferRoute: {
+      name: "Global Talent visa (digital technology)",
+      points: [
+        "No job offer needed. You usually need an endorsement as a leader or potential leader in digital technology, assessed by Tech Nation.",
+        "Fee £766 in total, plus the healthcare surcharge. Lasts up to 5 years, with no language or salary requirement.",
+        "The endorsement usually takes 5 to 8 weeks, then the visa decision 3 weeks.",
+        "The High Potential Individual visa also needs no job offer, for recent graduates of listed universities outside the UK: £880, for 2 years.",
+      ],
+      sourceUrl: "https://www.gov.uk/global-talent-digital-technology",
+    },
+    online: {
+      points: [
+        "You must apply online.",
+        "You prove your identity with the UK Immigration: ID Check app, or by giving fingerprints and a photo at a visa application centre; you are told which when you apply.",
+      ],
+      portalLabel: "Apply for a Skilled Worker visa from outside the UK",
+      portalUrl: "https://www.gov.uk/skilled-worker-visa/apply-from-outside-the-uk",
+    },
+    quick: {
+      name: "Priority and super priority services",
+      time: "Usually 5 working days, or the next working day",
+      points: [
+        "A standard decision from outside the UK usually comes within 3 weeks.",
+        "Priority service: usually a decision within 5 working days.",
+        "Super priority service: usually by the end of the next working day.",
+        "Whether a faster service is offered for your visa and country is shown when you apply.",
+      ],
+      sourceUrl: "https://www.gov.uk/faster-decision-visa-settlement/applying-from-outside-the-uk",
+    },
+    notConfirmed: [
+      "The fee for the faster services when applying from outside the UK. GOV.UK gives £500 and £1,000 only for applications made inside the UK.",
+      "Which universities are on the High Potential Individual list.",
+    ],
+    sources: [
+      { label: "Skilled Worker visa", url: "https://www.gov.uk/skilled-worker-visa" },
+      { label: "Skilled Worker visa: your job and salary", url: "https://www.gov.uk/skilled-worker-visa/your-job" },
+      { label: "Skilled Worker visa: how much it costs", url: "https://www.gov.uk/skilled-worker-visa/how-much-it-costs" },
+      { label: "Global Talent visa: digital technology", url: "https://www.gov.uk/global-talent-digital-technology" },
+      { label: "High Potential Individual visa", url: "https://www.gov.uk/high-potential-individual-visa" },
+      { label: "Get a faster decision", url: "https://www.gov.uk/faster-decision-visa-settlement" },
+    ],
+  },
+  {
+    id: "united-states",
+    country: "United States",
+    authority: "U.S. Citizenship and Immigration Services (USCIS)",
+    whyHere:
+      "The H-1B is the main visa for degree-level technology jobs. It depends entirely on an employer and an annual selection, so it is the hardest of the five to plan around.",
+    mainRoute: {
+      name: "H-1B specialty occupation visa",
+      jobOffer: "required",
+      points: [
+        "For jobs that need a bachelor's degree or higher in a related field. The employer files the petition; you cannot apply on your own.",
+        "Annual limit of 65,000, plus 20,000 for holders of a US master's degree or higher. Universities and non-profit research bodies are exempt.",
+        "Employers register online, typically in March, and registrations are selected if there are more than the limit. The limit for fiscal year 2027 has already been reached.",
+        "Stay of up to 3 years, extendable to 6.",
+        "A $100,000 payment for new petitions for workers outside the US was introduced in September 2025. USCIS says it is not being collected after a court ruling in June 2026, but plans to collect it if the ruling is lifted. Check the current status.",
+      ],
+      cost: "Paid by the employer: registration $215 per worker (fiscal year 2027), plus petition fees",
+      sourceUrl: `${USCIS}/working-in-the-united-states/h-1b-specialty-occupations`,
+    },
+    online: {
+      points: [
+        "The employer registers and files online through a USCIS account.",
+        "The petition form (I-129) and the premium processing request (I-907) can both be filed online.",
+      ],
+      portalLabel: "USCIS forms available to file online",
+      portalUrl: `${USCIS}/file-online/forms-available-to-file-online`,
+    },
+    quick: {
+      name: "Premium processing",
+      time: "Action within 15 business days",
+      points: [
+        "Costs $2,965 for H-1B, L-1 and O-1 petitions (from 1 March 2026).",
+        "USCIS acts within 15 business days or refunds the fee; the clock restarts if it asks for more evidence.",
+        "It speeds up the petition only. A capped H-1B still needs a selected registration first.",
+      ],
+      sourceUrl: `${USCIS}/forms/all-forms/how-do-i-request-premium-processing`,
+    },
+    notConfirmed: [
+      "Whether the $100,000 payment is being collected today; its status has changed through court rulings.",
+      "The full list of petition fees the employer pays.",
+      "The online visa form and fee at the embassy stage: the State Department's pages could not be read.",
+      "A job-seeker visa: no official page describes one, and USCIS says an employer must generally file for you.",
+    ],
+    sources: [
+      { label: "H-1B specialty occupations", url: `${USCIS}/working-in-the-united-states/h-1b-specialty-occupations` },
+      { label: "H-1B electronic registration", url: `${USCIS}/working-in-the-united-states/temporary-workers/h-1b-specialty-occupations/h-1b-electronic-registration-process` },
+      { label: "How to request premium processing", url: `${USCIS}/forms/all-forms/how-do-i-request-premium-processing` },
+      { label: "Premium processing fees", url: `${USCIS}/newsroom/alerts/uscis-to-increase-premium-processing-fees` },
+      { label: "Other temporary worker visas (L-1, O-1 and more)", url: `${USCIS}/working-in-the-united-states/temporary-nonimmigrant-workers` },
+    ],
+  },
+];

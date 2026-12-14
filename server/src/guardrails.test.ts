@@ -39,6 +39,7 @@ test("trip finder totals legs and picks best fare and fastest from the numbers",
   assert.deepEqual(result.stays[0].perNight, { lowUSD: 0, highUSD: 20 });
 });
 import { workVisaGuides } from "./workVisas.ts";
+import { itJobCountries } from "./itJobs.ts";
 
 test("every work-visa guide cites official sources and lists its gaps", () => {
   assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland"]);
@@ -47,6 +48,18 @@ test("every work-visa guide cites official sources and lists its gaps", () => {
     for (const url of [...guide.routes.map((r) => r.sourceUrl), ...guide.sources.map((s) => s.url)]) {
       assert.match(url, /^https:\/\//);
     }
+  }
+});
+
+test("the five IT job countries each give an online portal, sources and gaps", () => {
+  assert.equal(itJobCountries.length, 5);
+  const names = itJobCountries.map((c) => c.country);
+  assert.deepEqual(names, [...names].sort());
+  for (const place of itJobCountries) {
+    assert.ok(place.mainRoute.points.length > 0 && place.online.points.length > 0 && place.sources.length > 0);
+    assert.ok(place.notConfirmed.length > 0);
+    const urls = [place.mainRoute.sourceUrl, place.online.portalUrl, place.noOfferRoute?.sourceUrl, place.quick?.sourceUrl, ...place.sources.map((s) => s.url)];
+    for (const url of urls) if (url !== undefined) assert.match(url, /^https:\/\//);
   }
 });
 

@@ -150,8 +150,23 @@ export interface WorkVisaGuide {
   sources: { label: string; url: string }[];
 }
 
+/** One of the five countries picked for IT job seekers. */
+export interface ItJobCountry {
+  id: string;
+  country: string;
+  authority: string;
+  whyHere: string;
+  mainRoute: { name: string; jobOffer: WorkRoute["jobOffer"]; points: string[]; cost?: string; sourceUrl: string };
+  /** A way in without a job offer, when the country has one. */
+  noOfferRoute?: { name: string; points: string[]; sourceUrl: string };
+  online: { points: string[]; portalLabel: string; portalUrl: string };
+  quick?: { name: string; time: string; points: string[]; sourceUrl: string };
+  notConfirmed: string[];
+  sources: { label: string; url: string }[];
+}
+
 export function fetchWorkVisas() {
-  return request<{ checkedOn: string; guides: WorkVisaGuide[] }>("/api/work-visas");
+  return request<{ checkedOn: string; guides: WorkVisaGuide[]; itCountries?: ItJobCountry[]; itCheckedOn?: string }>("/api/work-visas");
 }
 
 export type LegMode = "flight" | "train" | "bus" | "car" | "ferry" | "wait";
