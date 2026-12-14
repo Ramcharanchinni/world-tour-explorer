@@ -2,6 +2,7 @@
   "name": "world-tour-explorer-project",
   "version": "1.0.0",
   "private": true,
+  "license": "MIT",
   "description": "World Tour Explorer: Expo app (web, iOS, Android) and Node API",
   "scripts": {
     "setup": "npm install --prefix server && npm install --prefix app",

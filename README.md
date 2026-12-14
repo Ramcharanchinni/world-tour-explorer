@@ -94,3 +94,7 @@ cd app && npm run typecheck
 - Each plan has sections for immigration and documents to carry, local transport, attractions, travelling with children and a timed day-by-day schedule. Without AI credentials these come from `server/src/tripExtras.ts` and a standard document list: the entry text is a general picture of how each country's entry system works, not checked against any passport, and the schedule uses morning, afternoon and evening slots. With credentials and a passport country entered, the server looks up entry rules by web search and shows the pages it read. The notes in `tripExtras.ts` were written from general knowledge and need a person's review, like the destination records.
 - The rate limiter is in-memory and per-process; use a shared store before running more than one server instance.
 - Photos load from Wikipedia at run time.
+
+## License
+
+MIT. See `LICENSE`. The file `app/LICENSE` is the MIT notice that came with the Expo starter template and is kept for that reason.
