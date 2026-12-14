@@ -54,8 +54,16 @@ test("every work-visa guide cites official sources and lists its gaps", () => {
 
 test("the IT job countries each give an online portal, sources and gaps", () => {
   const top = itJobCountries.filter((c) => c.itPick).map((c) => c.country);
-  assert.equal(top.length, 6);
-  assert.deepEqual(top, [...top].sort());
+  assert.deepEqual([...top].sort(), [
+    "Australia",
+    "Canada",
+    "Germany",
+    "Ireland",
+    "Singapore",
+    "UAE (Dubai and Abu Dhabi)",
+    "United Kingdom",
+    "United States",
+  ]);
   // Every country with a guide also appears under Apply online and Quick visas.
   for (const guide of workVisaGuides) assert.ok(itJobCountries.some((c) => c.id === guide.id), `missing ${guide.id}`);
   for (const place of itJobCountries) {

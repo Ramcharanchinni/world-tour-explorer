@@ -530,8 +530,9 @@ export const itJobCountries: ItJobCountry[] = [
     id: "singapore",
     country: "Singapore",
     authority: "Ministry of Manpower (MOM)",
-    itPick: false,
-    whyHere: "The Employment Pass needs a job offer first, and software and data roles earn bonus points. See the country guide for the full picture.",
+    itPick: true,
+    whyHere:
+      "Software developers, data scientists, AI engineers and cybersecurity roles are on Singapore's Shortage Occupation List, which earns bonus points towards an Employment Pass, and online applications are answered within 10 business days.",
     mainRoute: {
       name: "Employment Pass",
       jobOffer: "required",
@@ -542,6 +543,16 @@ export const itJobCountries: ItJobCountry[] = [
       ],
       cost: "SGD 105 to apply and SGD 225 when the pass is issued",
       sourceUrl: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+    },
+    noOfferRoute: {
+      name: "Personalised Employment Pass and ONE Pass",
+      points: [
+        "Both are for very high earners and are not tied to one employer.",
+        "Personalised Employment Pass: a fixed monthly salary of at least SGD 22,500; you apply yourself; valid for up to 3 years and issued only once.",
+        "ONE Pass: at least SGD 30,000 a month, or outstanding achievements; valid for up to 5 years. A new AI and Tech track opens on 28 January 2027.",
+        "There is no pass for simply arriving to look for work.",
+      ],
+      sourceUrl: "https://www.mom.gov.sg/passes-and-permits/personalised-employment-pass/eligibility",
     },
     online: {
       points: [
@@ -574,8 +585,9 @@ export const itJobCountries: ItJobCountry[] = [
     id: "ireland",
     country: "Ireland",
     authority: "Department of Enterprise, Trade and Employment",
-    itPick: false,
-    whyHere: "The Critical Skills Employment Permit is aimed at shortage occupations and names ICT professionals. See the country guide for the full picture.",
+    itPick: true,
+    whyHere:
+      "The Critical Skills Employment Permit is aimed at shortage occupations and names ICT professionals. It needs no labour market test, and either you or the employer can apply online.",
     mainRoute: {
       name: "Critical Skills Employment Permit",
       jobOffer: "required",
