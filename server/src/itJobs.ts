@@ -629,7 +629,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "netherlands",
     country: "Netherlands",
     authority: "Immigration and Naturalisation Service (IND)",
-    itPick: false,
+    itPick: true,
     whyHere:
       "A recognised employer applies for you, and the IND tries to decide those applications within 2 weeks. The European Blue Card accepts IT professionals on 3 years of experience instead of a degree.",
     mainRoute: {
@@ -685,7 +685,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "sweden",
     country: "Sweden",
     authority: "Swedish Migration Agency (Migrationsverket)",
-    itPick: false,
+    itPick: true,
     whyHere:
       "The whole application is made in an online e-service, and complete applications from highly qualified workers are mostly decided within a month.",
     mainRoute: {
