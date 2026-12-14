@@ -43,7 +43,7 @@ import { itJobCountries } from "./itJobs.ts";
 import { jobSearchVisits } from "./jobSearch.ts";
 
 test("every work-visa guide cites official sources and lists its gaps", () => {
-  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland", "poland", "germany", "australia", "uae", "singapore", "ireland", "netherlands", "sweden", "japan", "south-korea", "switzerland", "denmark", "austria", "norway"]);
+  assert.deepEqual(workVisaGuides.map((g) => g.id), ["canada", "new-zealand", "finland", "poland", "germany", "australia", "uae", "singapore", "ireland", "netherlands", "sweden", "japan", "south-korea", "switzerland", "denmark", "austria", "norway", "belgium", "luxembourg"]);
   for (const guide of workVisaGuides) {
     assert.ok(guide.routes.length > 0 && guide.sources.length > 0 && guide.warnings.length > 0 && guide.notConfirmed.length > 0);
     for (const url of [...guide.routes.map((r) => r.sourceUrl), ...guide.sources.map((s) => s.url)]) {
@@ -57,11 +57,13 @@ test("the IT job countries each give an online portal, sources and gaps", () => 
   assert.deepEqual([...top].sort(), [
     "Australia",
     "Austria",
+    "Belgium",
     "Canada",
     "Denmark",
     "Germany",
     "Ireland",
     "Japan",
+    "Luxembourg",
     "Netherlands",
     "Norway",
     "Singapore",

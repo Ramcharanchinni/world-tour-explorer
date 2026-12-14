@@ -1041,4 +1041,88 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "UDI – Job seekers", url: "https://www.udi.no/en/want-to-apply/work-immigration/job-seekers/" },
     ],
   },
+  {
+    id: "belgium",
+    country: "Belgium",
+    authority: "The regions and the federal Immigration Office",
+    itPick: true,
+    whyHere:
+      "The employer files one online application for a combined work and residence permit, and the EU Blue Card accepts ICT managers and specialists on 3 years of experience instead of a degree.",
+    mainRoute: {
+      name: "Single permit as a highly skilled worker",
+      jobOffer: "required",
+      points: [
+        "A higher-education degree and a job paying the regional minimum.",
+        "Flanders: €50,278 a year in 2027 (€40,223 under 30). Wallonia: €53,220 in 2026. Brussels: €3,703.44 gross a month until the end of 2026.",
+        "The employer applies; you cannot apply yourself.",
+      ],
+      sourceUrl: "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/highly-skilled",
+    },
+    online: {
+      points: [
+        "The employer, or its representative, applies online through the Working in Belgium one-stop counter.",
+        "In Brussels the portal has been mandatory since 4 May 2026.",
+        "Not everything is online: from abroad you apply for a visa D at the Belgian embassy, then register in person with the municipality within 8 working days of arriving.",
+      ],
+      portalLabel: "Working in Belgium – One-stop counter",
+      portalUrl: "https://www.workinginbelgium.be/en/home.html",
+    },
+    notConfirmed: [
+      "How long a decision takes; a search excerpt gives up to 4 months, and no faster route was confirmed.",
+      "The contribution fee for a single permit.",
+    ],
+    sources: [
+      { label: "Working in Belgium – Single permit portal", url: "https://www.workinginbelgium.be/en/home.html" },
+      { label: "Flanders – Highly skilled workers", url: "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/highly-skilled" },
+      { label: "Flanders – European Blue Card", url: "https://www.vlaanderen.be/en/working-enterprise-and-investment/working/employing-a-foreigner-in-flanders/categories/european-blue-card" },
+      { label: "Brussels – Minimum remuneration", url: "https://economy-employment.brussels/single-permit-minimum-remuneration" },
+      { label: "Wallonia – Salary thresholds (in French)", url: "https://emploi.wallonie.be/actualite/autorisations-de-travail-et-permis-de-travail-b-seuils-salariaux-a-respecter-par-les-employeurs" },
+    ],
+  },
+  {
+    id: "luxembourg",
+    country: "Luxembourg",
+    authority: "Directorate General of Immigration and ADEM",
+    itPick: true,
+    whyHere:
+      "Three IT occupation groups, including software development, are on the employment agency's 2026 shortage list, which shortens the employer's first step to 5 working days.",
+    mainRoute: {
+      name: "Residence permit for a salaried worker",
+      jobOffer: "required",
+      points: [
+        "The employer obtains a certificate from ADEM; you then apply in person for a visa D from outside Luxembourg.",
+        "The contract must pay at least the social minimum wage. The EU Blue Card instead needs €65,652 gross a year.",
+        "The procedure changed on 1 October 2026 and the official page is still being updated.",
+      ],
+      cost: "€80 for the residence permit",
+      sourceUrl: "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+    },
+    online: {
+      points: [
+        "The employer can declare the vacancy to ADEM online through MyGuichet.",
+        "The visa D is not online: you apply in person at a Luxembourg or Belgian mission.",
+        "After arriving, you can apply for the residence permit through MyGuichet.lu or its mobile app.",
+      ],
+      portalLabel: "Guichet.lu – Salaried worker from a third country",
+      portalUrl: "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html",
+    },
+    quick: {
+      name: "Shortage occupations, including IT",
+      time: "ADEM issues the employer's certificate within 5 working days",
+      points: [
+        "This speeds up only the employer's first step. For other occupations ADEM first takes 7 working days to check for registered jobseekers.",
+        "How long the visa D takes was not confirmed; an EU Blue Card is decided in principle within 3 months.",
+        "A Luxembourg embassy warns that a work permit cannot be obtained within 5 days.",
+      ],
+      sourceUrl: "https://adem.public.lu/en/employeurs/recruter/recruter-international/Embauche-ressortissant-pays-tiers.html",
+    },
+    notConfirmed: ["How long the visa D decision takes, and the visa fee.", "The length of the first residence permit under the current rules."],
+    sources: [
+      { label: "Guichet.lu – Salaried worker from a third country", url: "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/salarie/salarie-pays-tiers.html" },
+      { label: "ADEM – Hiring a third-country national", url: "https://adem.public.lu/en/employeurs/recruter/recruter-international/Embauche-ressortissant-pays-tiers.html" },
+      { label: "ADEM – Shortage occupations 2026 (PDF)", url: "https://adem.public.lu/dam-assets/fr/publications/adem/metiers-penurie-en.pdf" },
+      { label: "Guichet.lu – Highly qualified worker (EU Blue Card)", url: "https://guichet.public.lu/en/citoyens/immigration/vivre/non-luxembourg/immigration/pays-tiers/hautement-qualifie/salarie-hautement-qualifie.html" },
+      { label: "Guichet.lu – First residence permit", url: "https://guichet.public.lu/en/citoyens/immigration/vivre/luxembourg/premier-titre-sejour.html" },
+    ],
+  },
 ];
