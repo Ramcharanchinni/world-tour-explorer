@@ -57,6 +57,7 @@ test("the IT job countries each give an online portal, sources and gaps", () => 
   assert.deepEqual([...top].sort(), [
     "Australia",
     "Canada",
+    "Denmark",
     "Germany",
     "Ireland",
     "Japan",
@@ -64,6 +65,7 @@ test("the IT job countries each give an online portal, sources and gaps", () => 
     "Singapore",
     "South Korea",
     "Sweden",
+    "Switzerland",
     "UAE (Dubai and Abu Dhabi)",
     "United Kingdom",
     "United States",

@@ -857,7 +857,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "switzerland",
     country: "Switzerland",
     authority: "State Secretariat for Migration (SEM) and the cantons",
-    itPick: false,
+    itPick: true,
     whyHere:
       "Switzerland admits only highly qualified workers from outside the EU/EFTA, under a yearly quota that was not used up in 2025 or by autumn 2026. The employer runs the whole permit application.",
     mainRoute: {
@@ -897,7 +897,7 @@ export const itJobCountries: ItJobCountry[] = [
     id: "denmark",
     country: "Denmark",
     authority: "Danish Agency for International Recruitment and Integration (SIRI)",
-    itPick: false,
+    itPick: true,
     whyHere:
       "Denmark's schemes are tied to salary or to a shortage list that has included IT occupations, and applications are made online. The official site could not be opened, so treat this entry as an outline to confirm.",
     mainRoute: {
