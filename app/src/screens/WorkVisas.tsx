@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from "react-native";
-import { fetchWorkVisas, type ItJobCountry, type WorkRoute, type WorkVisaGuide } from "../api";
+import { fetchWorkVisas, type ItJobCountry, type JobSearchVisit, type WorkRoute, type WorkVisaGuide } from "../api";
 import { Banner, Bullet, Button, Chip, ExternalLink, Notice, Section, Tabs, colors, styles as ui } from "../ui";
 
 const offerLabel: Record<WorkRoute["jobOffer"], { text: string; bg: string; fg: string }> = {
@@ -81,6 +81,40 @@ function CheckPanel({ notConfirmed, sources, authority }: { notConfirmed: string
           <ExternalLink key={source.url} label={source.label} url={source.url} />
         ))}
       </Section>
+    </>
+  );
+}
+
+function Fact({ label, value }: { label: string; value: string }) {
+  return (
+    <Text style={[ui.body, { flex: 0, marginBottom: 4 }]}>
+      <Text style={{ fontWeight: "700" }}>{label}: </Text>
+      {value}
+    </Text>
+  );
+}
+
+function JobSearchPanel({ visit }: { visit: JobSearchVisit }) {
+  return (
+    <>
+      {visit.unavailable ? <Notice kind="danger">{visit.unavailable}</Notice> : null}
+      <Section title={visit.name} tone="berry">
+        {visit.unavailable ? null : <OfferBadge jobOffer="not-required" />}
+        <Fact label="Stay" value={visit.stay} />
+        {visit.decision ? <Fact label="Decision" value={visit.decision} /> : null}
+        {visit.cost ? <Fact label="Cost" value={visit.cost} /> : null}
+        <Fact label="Working while you search" value={visit.canWork} />
+        <Text style={[local.routeTitle, { marginTop: 8 }]}>Who qualifies</Text>
+        <Points items={visit.whoQualifies} />
+        <Text style={[local.routeTitle, { marginTop: 8 }]}>What the process involves</Text>
+        <Points items={visit.process} />
+        <ExternalLink label="Official page" url={visit.sourceUrl} />
+      </Section>
+      {visit.notConfirmed.length > 0 ? (
+        <Section title="Not confirmed — check yourself" tone="amber">
+          <Points items={visit.notConfirmed} />
+        </Section>
+      ) : null}
     </>
   );
 }
@@ -172,16 +206,19 @@ function Guide({ guide }: { guide: WorkVisaGuide }) {
   );
 }
 
-type Page = "it" | "online" | "quick" | "guides";
+type Page = "it" | "search" | "online" | "quick" | "guides";
 const pages: { key: Page; label: string }[] = [
   { key: "it", label: "IT jobs" },
-  { key: "online", label: "Apply online" },
+  { key: "search", label: "Job search" },
+  { key: "online", label: "Online" },
   { key: "quick", label: "Quick visas" },
   { key: "guides", label: "Guides" },
 ];
 
 const intro: Record<Page, string> = {
   it: "Our pick of places with visa routes aimed at technology workers. It is not an official ranking; they are listed alphabetically.",
+  search:
+    "Places with an official way to visit and look for a job before you have an offer, lightest process first. An ordinary tourist visa is not one of them: working on a visit visa is against the rules almost everywhere.",
   online: "Where the application and documents are submitted online, with the official portal. Use only government sites; look-alike agent sites charge extra.",
   quick: "The fastest service each government publishes. Times are targets or typical figures, not guarantees, and most depend on your employer.",
   guides: "The full picture for one country: whether you can go to look for a job, every route, the steps and the scams to avoid.",
@@ -191,6 +228,7 @@ export function WorkVisas() {
   const [page, setPage] = useState<Page>("it");
   const [places, setPlaces] = useState<ItJobCountry[]>([]);
   const [itCheckedOn, setItCheckedOn] = useState("");
+  const [visits, setVisits] = useState<JobSearchVisit[]>([]);
   const [guides, setGuides] = useState<WorkVisaGuide[]>([]);
   const [checkedOn, setCheckedOn] = useState("");
   // One selected country, kept while switching tabs wherever that tab has it.
@@ -207,6 +245,7 @@ export function WorkVisas() {
         setCheckedOn(data.checkedOn);
         setPlaces([...(data.itCountries ?? [])].sort((a, b) => a.country.localeCompare(b.country)));
         setItCheckedOn(data.itCheckedOn ?? data.checkedOn);
+        setVisits(data.jobSearchVisits ?? []);
       })
       .catch((e) => setError(e instanceof Error ? e.message : "Could not load the guides."))
       .finally(() => setLoading(false));
@@ -215,11 +254,13 @@ export function WorkVisas() {
   useEffect(load, []);
 
   const itPick = places.filter((p) => p.itPick !== false);
-  const options: { id: string; country: string }[] = page === "it" ? itPick : page === "guides" ? guides : places;
+  const options: { id: string; country: string }[] = page === "it" ? itPick : page === "search" ? visits : page === "guides" ? guides : places;
   const selectedId = options.some((o) => o.id === countryId) ? countryId : (options[0]?.id ?? null);
   const place = places.find((p) => p.id === selectedId) ?? null;
   const guide = guides.find((g) => g.id === selectedId) ?? null;
-  const authority = page === "guides" ? guide?.authority : place?.authority;
+  const visit = visits.find((v) => v.id === selectedId) ?? null;
+  const authority =
+    page === "guides" ? guide?.authority : page === "search" ? (visit ? `the government of ${visit.country}` : undefined) : place?.authority;
 
   return (
     <ScrollView style={ui.screen} contentContainerStyle={ui.content}>
@@ -227,7 +268,7 @@ export function WorkVisas() {
         tone="ocean"
         stops={["#0C7C6E", "#0B63CE"]}
         title="Work visas for job seekers"
-        subtitle="Top places for IT jobs, where you can apply online, the quickest visas, and full country guides. Taken from each government's own pages."
+        subtitle="Top places for IT jobs, where you can visit to look for work, online applications, the quickest visas, and full country guides. Taken from each government's own pages."
       />
 
       <Tabs tabs={pages} selected={page} onSelect={setPage} />
@@ -248,6 +289,7 @@ export function WorkVisas() {
       ) : null}
 
       {page === "it" && place ? <ItCountry key={place.id} place={place} /> : null}
+      {page === "search" && visit ? <JobSearchPanel visit={visit} /> : null}
       {page === "online" && place ? <OnlinePanel place={place} /> : null}
       {page === "quick" && place ? <QuickPanel place={place} /> : null}
       {page === "guides" && guide ? <Guide key={guide.id} guide={guide} /> : null}

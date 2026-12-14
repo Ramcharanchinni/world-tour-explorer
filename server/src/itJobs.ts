@@ -526,4 +526,91 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "Ministry of Foreign Affairs – Visas", url: "https://www.gov.pl/web/diplomacy/visas" },
     ],
   },
+  {
+    id: "singapore",
+    country: "Singapore",
+    authority: "Ministry of Manpower (MOM)",
+    itPick: false,
+    whyHere: "The Employment Pass needs a job offer first, and software and data roles earn bonus points. See the country guide for the full picture.",
+    mainRoute: {
+      name: "Employment Pass",
+      jobOffer: "required",
+      points: [
+        "The employer or an appointed agent applies.",
+        "Minimum monthly salary of SGD 5,600, rising with age; SGD 6,000 for new applications from 1 January 2027.",
+        "You need 40 points under the COMPASS framework; 11 infocomm roles on the Shortage Occupation List earn bonus points.",
+      ],
+      cost: "SGD 105 to apply and SGD 225 when the pass is issued",
+      sourceUrl: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility",
+    },
+    online: {
+      points: [
+        "The employer or its agent applies online through the Employment Pass service on the myMOM Portal; you cannot submit it yourself.",
+        "For the Personalised Employment Pass and the ONE Pass, you can apply yourself.",
+        "The approval letter doubles as a single-entry visa valid for 6 months.",
+        "You can check a pass or application on the ministry's status tool without logging in.",
+      ],
+      portalLabel: "MOM: Employment Pass online service",
+      portalUrl: "https://www.mom.gov.sg/eservices/services/employment-pass-eservice",
+    },
+    quick: {
+      name: "Employment Pass and S Pass online",
+      time: "Processed or updated within 10 business days",
+      points: [
+        "This is the standard online time; no separate priority service was found.",
+        "Applications from overseas companies with no Singapore entity take up to 6 weeks.",
+        "ONE Pass: within 4 weeks. Personalised Employment Pass: within 6 weeks.",
+      ],
+      sourceUrl: "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass",
+    },
+    notConfirmed: ["Any faster or priority processing.", "Whether you may attend job interviews while on a visit pass."],
+    sources: [
+      { label: "MOM – Employment Pass eligibility", url: "https://www.mom.gov.sg/passes-and-permits/employment-pass/eligibility" },
+      { label: "MOM – Apply for an Employment Pass", url: "https://www.mom.gov.sg/passes-and-permits/employment-pass/apply-for-a-pass" },
+      { label: "MOM – Check a work pass or application status", url: "https://www.mom.gov.sg/eservices/services/check-work-pass-and-application-status" },
+    ],
+  },
+  {
+    id: "ireland",
+    country: "Ireland",
+    authority: "Department of Enterprise, Trade and Employment",
+    itPick: false,
+    whyHere: "The Critical Skills Employment Permit is aimed at shortage occupations and names ICT professionals. See the country guide for the full picture.",
+    mainRoute: {
+      name: "Critical Skills Employment Permit",
+      jobOffer: "required",
+      points: [
+        "A 2-year job offer, with pay of at least €40,904 a year for a listed occupation with a relevant degree, or €68,911 for other eligible occupations.",
+        "You or the employer can apply, and no Labour Market Needs Test is needed.",
+      ],
+      cost: "€1,000; 90% is refunded if refused",
+      sourceUrl: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/",
+    },
+    online: {
+      points: [
+        "Apply and track your application on the Employment Permits Online portal, launched in April 2025.",
+        "Either you or the employer can submit the application.",
+        "The portal was offline from 29 October to 25 November 2026 after unauthorised activity; it is back in service.",
+        "If your nationality needs a visa, you apply for it separately after the permit is granted.",
+      ],
+      portalLabel: "Employment Permits Online",
+      portalUrl: "https://employmentpermits.enterprise.gov.ie/home",
+    },
+    quick: {
+      name: "Critical Skills applications",
+      time: "Applications received 30 November were being processed on 8 December 2026",
+      points: [
+        "The Department publishes the date of the applications it is working on, not a time in weeks. On 8 December 2026 that gap was about a week for Critical Skills and about 12 days for General permits.",
+        "There is no separate fast-track service; the former Trusted Partner scheme is no longer required.",
+        "Check the current dates before planning, since they move.",
+      ],
+      sourceUrl: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates/",
+    },
+    notConfirmed: ["A processing time in weeks.", "Whether applications can be made any way other than online."],
+    sources: [
+      { label: "Department of Enterprise – Critical Skills Employment Permit", url: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/permit-types/critical-skills-employment-permit/" },
+      { label: "Department of Enterprise – Current processing dates", url: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/current-application-processing-dates/" },
+      { label: "Department of Enterprise – Portal service notice", url: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permits-portal-service/" },
+    ],
+  },
 ];

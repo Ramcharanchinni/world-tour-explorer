@@ -166,8 +166,30 @@ export interface ItJobCountry {
   sources: { label: string; url: string }[];
 }
 
+/** An official way to visit a country to look for a job without an offer. */
+export interface JobSearchVisit {
+  id: string;
+  country: string;
+  name: string;
+  stay: string;
+  canWork: string;
+  whoQualifies: string[];
+  process: string[];
+  cost?: string;
+  decision?: string;
+  sourceUrl: string;
+  notConfirmed: string[];
+  unavailable?: string;
+}
+
 export function fetchWorkVisas() {
-  return request<{ checkedOn: string; guides: WorkVisaGuide[]; itCountries?: ItJobCountry[]; itCheckedOn?: string }>("/api/work-visas");
+  return request<{
+    checkedOn: string;
+    guides: WorkVisaGuide[];
+    itCountries?: ItJobCountry[];
+    itCheckedOn?: string;
+    jobSearchVisits?: JobSearchVisit[];
+  }>("/api/work-visas");
 }
 
 export type LegMode = "flight" | "train" | "bus" | "car" | "ferry" | "wait";

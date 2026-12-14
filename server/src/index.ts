@@ -23,6 +23,7 @@ import { findTrip } from "./finder.ts";
 import { BASE_DOCUMENTS, CHILD_DOCUMENTS, assemblePlan, templateDraft } from "./plan.ts";
 import { learnNotes, tripExtras } from "./tripExtras.ts";
 import { IT_JOBS_CHECKED_ON, itJobCountries } from "./itJobs.ts";
+import { jobSearchVisits } from "./jobSearch.ts";
 import { WORK_VISAS_CHECKED_ON, workVisaGuides } from "./workVisas.ts";
 
 const app = express();
@@ -71,7 +72,7 @@ app.get("/api/destinations", (_req, res) => {
 });
 
 app.get("/api/work-visas", (_req, res) => {
-  res.json({ checkedOn: WORK_VISAS_CHECKED_ON, guides: workVisaGuides, itCheckedOn: IT_JOBS_CHECKED_ON, itCountries: itJobCountries });
+  res.json({ checkedOn: WORK_VISAS_CHECKED_ON, guides: workVisaGuides, itCheckedOn: IT_JOBS_CHECKED_ON, itCountries: itJobCountries, jobSearchVisits });
 });
 
 const ChatBody = z.object({
