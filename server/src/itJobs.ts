@@ -625,4 +625,119 @@ export const itJobCountries: ItJobCountry[] = [
       { label: "Department of Enterprise – Portal service notice", url: "https://enterprise.gov.ie/en/what-we-do/workplace-and-skills/employment-permits/employment-permits-portal-service/" },
     ],
   },
+  {
+    id: "netherlands",
+    country: "Netherlands",
+    authority: "Immigration and Naturalisation Service (IND)",
+    itPick: false,
+    whyHere:
+      "A recognised employer applies for you, and the IND tries to decide those applications within 2 weeks. The European Blue Card accepts IT professionals on 3 years of experience instead of a degree.",
+    mainRoute: {
+      name: "Highly skilled migrant permit",
+      jobOffer: "required",
+      points: [
+        "Only an employer recognised by the IND can apply for you.",
+        "2026 gross monthly pay of at least €5,942 if you are 30 or older, €4,357 if under 30, or €3,122 for recent graduates.",
+        "Granted for the length of the contract, up to 5 years.",
+      ],
+      cost: "€423, paid by the employer",
+      sourceUrl: "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
+    },
+    noOfferRoute: {
+      name: "Orientation year permit",
+      points: [
+        "One year to look for work, with freedom to work, for graduates of Dutch institutions and top-200 universities within 3 years of graduating.",
+        "Costs €254; the decision can take up to 90 days.",
+      ],
+      sourceUrl: "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year",
+    },
+    online: {
+      points: [
+        "The employer applies for your entry visa (MVV) and residence permit together in the IND Business Portal; you do not file the application yourself.",
+        "Not everything is online: you collect the MVV at a Dutch embassy or consulate, by appointment within 3 months of the decision.",
+        "You collect the residence document at an IND desk by appointment.",
+        "Check the employer in the IND's online Public Register of Recognised Sponsors.",
+      ],
+      portalLabel: "IND – Highly skilled migrant",
+      portalUrl: "https://ind.nl/en/residence-permits/work/highly-skilled-migrant",
+    },
+    quick: {
+      name: "Applications from recognised sponsors",
+      time: "The IND tries to decide within 2 weeks; the legal maximum is 90 days",
+      points: [
+        "The 2 weeks is a target, not a guarantee.",
+        "A European Blue Card is decided within 30 days when the employer is a recognised sponsor, otherwise 90 days.",
+        "You may start work for up to 4 months before the residence document is ready if the decision letter says so.",
+      ],
+      sourceUrl: "https://ind.nl/en/residence-permits/work/apply-for-recognition-as-sponsor",
+    },
+    notConfirmed: ["The 2027 salary amounts and fees.", "The MVV fee and which biometrics are taken where."],
+    sources: [
+      { label: "IND – Highly skilled migrant", url: "https://ind.nl/en/residence-permits/work/highly-skilled-migrant" },
+      { label: "IND – Required amounts (income requirements)", url: "https://ind.nl/en/required-amounts-income-requirements" },
+      { label: "IND – European Blue Card", url: "https://ind.nl/en/residence-permits/work/european-blue-card-residence-permit" },
+      { label: "IND – Recognition as sponsor", url: "https://ind.nl/en/residence-permits/work/apply-for-recognition-as-sponsor" },
+      { label: "IND – Orientation year", url: "https://ind.nl/en/residence-permits/work/residence-permit-for-orientation-year" },
+      { label: "IND – Public Register of Recognised Sponsors", url: "https://ind.nl/en/public-register-recognised-sponsors" },
+    ],
+  },
+  {
+    id: "sweden",
+    country: "Sweden",
+    authority: "Swedish Migration Agency (Migrationsverket)",
+    itPick: false,
+    whyHere:
+      "The whole application is made in an online e-service, and complete applications from highly qualified workers are mostly decided within a month.",
+    mainRoute: {
+      name: "Work permit for employees",
+      jobOffer: "required",
+      points: [
+        "An employment contract signed by you and the employer, with pay of at least SEK 34,470 a month (90% of the median salary).",
+        "A lower limit of SEK 28,725 applies to some listed occupations, including IT support and systems administration roles.",
+        "Up to 2 years, tied to the employer and profession. First-time applicants apply from outside Sweden.",
+      ],
+      cost: "SEK 2,200",
+      sourceUrl: "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+    },
+    noOfferRoute: {
+      name: "Permit to look for work or start a business",
+      points: [
+        "For people with an advanced-level degree: up to 9 months, with funds of SEK 13,000 a month. Costs SEK 2,200.",
+        "You may not work until you have applied for a work permit.",
+      ],
+      sourceUrl: "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html",
+    },
+    online: {
+      points: [
+        "The employer starts the application in the Migration Agency's e-service.",
+        "You get an email link, check the terms, attach your passport copy, contract and insurance proof, and pay by Visa or Mastercard. The application is registered only when you submit.",
+        "Most applicants do a digital passport check by app.",
+        "An embassy visit is needed only if you are asked to show your passport, called to an interview, or need a visa.",
+      ],
+      portalLabel: "Migration Agency – Work permit for employees",
+      portalUrl: "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html",
+    },
+    quick: {
+      name: "Highly qualified workers",
+      time: "Decision within 30 days if the application is complete",
+      points: [
+        "The agency's pledge covers highly qualified occupations outside industries with higher investigation requirements; start-ups cannot expect 30 days.",
+        "Incomplete applications can take up to 4 months. In 2026 more than 80% of highly qualified cases were decided within 30 days.",
+        "Other employment: 75% of recent complete applications were decided within 4 months, 9 months if incomplete.",
+      ],
+      sourceUrl: "https://www.migrationsverket.se/en/employers/highly-qualified-workers/if-you-are-employing-highly-qualified-workers.html",
+    },
+    notConfirmed: [
+      "Whether software developers fall in the occupation groups covered by the 30-day pledge.",
+      "That the permit must be in hand before entering Sweden; stated only for the EU Blue Card.",
+    ],
+    sources: [
+      { label: "Migration Agency – Work permit for employees", url: "https://www.migrationsverket.se/en/you-want-to-apply/work/employee-or-self-employed/employees.html" },
+      { label: "Migration Agency – Salary requirements for a work permit", url: "https://www.migrationsverket.se/en/word-explanations/salary-requirements-for-a-work-permit.html" },
+      { label: "Migration Agency – Highly qualified workers", url: "https://www.migrationsverket.se/en/employers/highly-qualified-workers/if-you-are-employing-highly-qualified-workers.html" },
+      { label: "Migration Agency – Waiting times", url: "https://www.migrationsverket.se/en/contact-us/waiting-times.html" },
+      { label: "Migration Agency – Work permits: latest developments (19 October 2026)", url: "https://www.migrationsverket.se/en/about-the-swedish-migration-agency/the-swedish-migration-agency-answers/2026/2026-10-19-work-permits---what-are-the-latest-developments.html" },
+      { label: "Migration Agency – Look for work or start a business", url: "https://www.migrationsverket.se/en/you-want-to-apply/work/look-for-work/look-for-work-or-start-a-business.html" },
+    ],
+  },
 ];
